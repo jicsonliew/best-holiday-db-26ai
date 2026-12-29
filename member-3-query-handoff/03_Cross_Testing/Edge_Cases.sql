@@ -47,3 +47,11 @@ SELECT table_name, column_name, nullable
 FROM user_tab_columns
 WHERE table_name = 'BOOKING_PASSENGER'
   AND column_name = 'CUSTOMER_ID';
+
+-- M3-E07 | Missing passport expiry in a date search
+WITH customer AS (
+    SELECT 9001 customer_id, CAST(NULL AS DATE) passport_expiry_date FROM dual
+    UNION ALL SELECT 9002, DATE '2027-12-31' + 0.5 FROM dual
+)
+SELECT customer_id, passport_expiry_date FROM customer
+WHERE TRUNC(passport_expiry_date) BETWEEN DATE '2027-01-01' AND DATE '2027-12-31';

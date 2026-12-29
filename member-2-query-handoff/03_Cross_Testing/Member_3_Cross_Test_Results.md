@@ -1,6 +1,6 @@
 # Member 2 testing Member 3
 
-Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free · BH26_GROUP_TEST / FREEPDB1 · 12/12 passed.
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free · BH26_GROUP_TEST / FREEPDB1 · 13/13 passed.
 
 The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. Screenshots render the captured SQL and output.
 
@@ -18,3 +18,4 @@ The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt
 | [T-A04](Screenshots/T-A04.png) | Lowest and highest booked price per room type | Twin 2688 to 6888; Double 2688 to 6888; Triple 4038 to 7038; Single 4888 to 4888 | Twin / 2688 / 6888; Double / 2688 / 6888; Triple / 4038 / 7038; Single / 4888 / 4888 | Pass |
 | [T-A05](Screenshots/T-A05.png) | HAVING: customers with at least 2 confirmed or completed bookings | 1 row: Lim Ah Chong (1000) with 2 | 1000 / 2 | Pass |
 | [T-A05-E](Screenshots/T-A05-E.png) | Edge case: no customer meets the HAVING condition | 0 rows ("no data found") and no error | 0 rows | Pass |
+| [T-A02-NULL](Screenshots/T-A02-NULL.png) | NULL receipt in a package sales report | Two confirmed receipts, one missing amount, MYR 500 total. Zero receipts gives MYR 0. | 9001 / 2 / 1 / 500; 9002 / 0 / 0 / 0 | Pass |

@@ -1,6 +1,6 @@
 # Member 3 testing Member 2
 
-Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free · BH26_GROUP_TEST / FREEPDB1 · 24/24 passed.
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free · BH26_GROUP_TEST / FREEPDB1 · 25/25 passed.
 
 The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. Screenshots render the captured SQL and output.
 
@@ -32,3 +32,4 @@ The three date tests include midnight on the opening day and noon on the closing
 | [M3-E04](Screenshots/M3-E04.png) | Passport expiry at noon on 31 Dec 2027 | Both 9001 (1 Jan 00:00) and 9002 (31 Dec 12:00) | 9001; 9002 | Pass |
 | [M3-E05](Screenshots/M3-E05.png) | Departure with only a cancelled booking | 1002 remains visible with 0 booked and 22 left | 1002 / 0 / 22 | Pass |
 | [M3-E06](Screenshots/M3-E06.png) | NULL risk in the M2-N02 NOT IN subquery | BOOKING_PASSENGER.CUSTOMER_ID is mandatory | N | Pass |
+| [M3-E07](Screenshots/M3-E07.png) | Missing passport expiry in a date search | Only the dated record 9002 matches the 2027 range. | 9002 | Pass |

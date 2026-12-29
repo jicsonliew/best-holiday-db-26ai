@@ -4,13 +4,17 @@ This repository combines the four coursework handoffs from upstream commit `1b16
 
 ## Group submission
 
+[Development evidence and report section guide](coursework/README.md) · [Full SQL appendix](coursework/Appendix-B.sql) · [Four-statement demo](coursework/Demo.sql)
+
+The four assignment roles were covered centrally. The 60 cross-tests passed in a disposable schema on Oracle 26ai Free. The original date failures and corrected results are recorded in [Date retests](coursework/Date-retests.md).
+
 [APEX SQL Workshop scripts and instructions](apex/README.md) are available for a separate schema. The original SQL*Plus scripts remain the local demonstration entry point.
 
 | Member | Deliverables | Cross-tests on the original seed |
 |---|---|---|
 | 1 · Phong Xiao Wei | [113 inserts, updates, deletes and rollback](member-1-dml-handoff/01_Scripts/) | [Member 4 DDL · 5/5](member-1-dml-handoff/03_Cross_Testing/Member_4_Cross_Test_Results.md) |
-| 2 · Joyce Wong Tze Eng | [Searches, nested queries and two views](member-2-query-handoff/01_Scripts/) | [Member 3 joins and aggregates · 12/12](member-2-query-handoff/03_Cross_Testing/Member_3_Cross_Test_Results.md) |
-| 3 · Daniel Goh Zhi Qian | [Six joins and five aggregate reports](member-3-query-handoff/01_Scripts/) | [Member 2 queries and boundary cases · 24/24](member-3-query-handoff/03_Cross_Testing/Member_2_Cross_Test_Results.md) |
+| 2 · Joyce Wong Tze Eng | [Searches, nested queries and two views](member-2-query-handoff/01_Scripts/) | [Member 3 joins and aggregates · 13/13](member-2-query-handoff/03_Cross_Testing/Member_3_Cross_Test_Results.md) |
+| 3 · Daniel Goh Zhi Qian | [Six joins and five aggregate reports](member-3-query-handoff/01_Scripts/) | [Member 2 queries and boundary cases · 25/25](member-3-query-handoff/03_Cross_Testing/Member_2_Cross_Test_Results.md) |
 | 4 · Jicson Liew | [20 tables, three ALTER examples and guarded DROP](member-4-ddl-handoff/01_Scripts/) | [Member 1 updates and deletes · 17/17](member-4-ddl-handoff/03_Cross_Testing/Member_1_Cross_Test_Results.md) |
 
 Each member folder includes SQL, screenshots and a cross-test report with a CSV and SQL*Plus results. The [complete verification transcript](tests/coursework/oracle-results.txt) includes the Oracle version, all 20 DESCRIBE outputs, query results, expected constraint errors, and the final integrated run. The PNGs are renders of the captured SQL*Plus text, with SQL labels added for readability. The first five DDL cross-tests were added for this edition because the upstream repository had no Member 1 cross-test report.

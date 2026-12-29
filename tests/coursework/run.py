@@ -113,7 +113,7 @@ def main():
     assert r['PRE']==r['D-04']==r['REPLAY']==r['FINAL']
     assert r['04'].count('ORA-02292')==1
     assert sum(int(line.split()[-1]) for line in r['FINAL_COUNTS'].splitlines())==112
-    print('Schema, seed, 36 query checks and integration passed')
+    print('Schema, seed, 38 query checks and integration passed')
     report.publish(members,r,lookup,actions,tables)
 
 if __name__=='__main__':

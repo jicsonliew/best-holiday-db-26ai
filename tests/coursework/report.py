@@ -76,6 +76,11 @@ def publish(members, r, lookup, actions, tables):
         (folder/'Oracle_Results.txt').write_text(r['VERSION']+'\n\n'+'\n\n'.join(
             key+'\n'+sql+'\n'+r[key].expandtabs() for key,label,sql,*_ in rows)+'\n')
     n=4
+    for key,label,sql,goal,actual,result,image in records[4]:
+        proof=views[str((members[4]/'03_Cross_Testing'/image).relative_to(root))]
+        n=1
+        shot(members[1],key,proof)
+    n=4
     for table in tables:
         key=table.upper()
         shot(members[4],key,'DESCRIBE '+key+'\n\n'+r['DESC-'+table])
@@ -89,7 +94,7 @@ def publish(members, r, lookup, actions, tables):
         shot(members[1],'TABLE_'+num+'_'+table,'SELECT * FROM '+table+';\n\n'+data.strip())
     for n in (2,3):
         for key,(owner,label,sql_id,goal,statement) in lookup.items():
-            if owner==5-n and '-E' not in key:
+            if owner==5-n and '-E' not in key and key!='T-A02-NULL':
                 shot(members[n],sql_id,statement+'\n\n'+r[key])
     for key in ['ALTERADD','ALTERMODIFY','ALTERDROP','CREATE','REBUILT','DROPPED']:
         n=4

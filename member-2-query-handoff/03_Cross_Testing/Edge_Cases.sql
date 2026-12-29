@@ -9,3 +9,14 @@ WHERE b.booking_status IN ('CONFIRMED', 'COMPLETED')
 GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(b.booking_id) >= 5
 ORDER BY successful_bookings DESC, c.customer_id;
+
+-- T-A02-NULL | NULL receipt in a package sales report
+WITH packages AS (
+    SELECT 9001 package_id FROM dual UNION ALL SELECT 9002 FROM dual
+), receipts AS (
+    SELECT 9001 package_id, 1 payment_id, 500 amount FROM dual
+    UNION ALL SELECT 9001, 2, CAST(NULL AS NUMBER) FROM dual
+)
+SELECT p.package_id, COUNT(r.payment_id), COUNT(r.amount), COALESCE(SUM(r.amount),0)
+FROM packages p LEFT OUTER JOIN receipts r ON r.package_id=p.package_id
+GROUP BY p.package_id ORDER BY p.package_id;

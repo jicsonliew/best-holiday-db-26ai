@@ -70,5 +70,11 @@
     "Edge case: no customer meets the HAVING condition",
     "T-A05-E",
     "0 rows (\"no data found\") and no error"
+  ],
+  [
+    "T-A02-NULL",
+    "NULL receipt in a package sales report",
+    "T-A02-NULL",
+    "Two confirmed receipts, one missing amount, MYR 500 total. Zero receipts gives MYR 0."
   ]
 ]

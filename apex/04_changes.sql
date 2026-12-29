@@ -34,6 +34,7 @@ SELECT COUNT(*) AS audit_departure_rows FROM audit_log WHERE table_name = 'DEPAR
 SELECT customer_id, customer_name FROM customer WHERE customer_id = 1001;
 COMMIT;
 BEGIN
+    -- D-02 | Referential integrity | Attempt to remove a customer with dependent rows.
     DELETE FROM customer WHERE customer_id = 1001;
     RAISE_APPLICATION_ERROR(-20002, 'D-02 unexpectedly succeeded');
 EXCEPTION
@@ -44,15 +45,24 @@ END;
 /
 
 BEGIN
+    -- D-03.1 | Dependency-safe deletion | Remove matching insurance_family_member records before rollback.
     DELETE FROM insurance_family_member
      WHERE insurance_id IN (SELECT insurance_id FROM insurance WHERE booking_id IN (1001, 1008));
+    -- D-03.2 | Dependency-safe deletion | Remove matching insurance records before rollback.
     DELETE FROM insurance WHERE booking_id IN (1001, 1008);
+    -- D-03.3 | Dependency-safe deletion | Remove matching booking_passenger records before rollback.
     DELETE FROM booking_passenger WHERE booking_id IN (1001, 1008);
+    -- D-03.4 | Dependency-safe deletion | Remove matching payment records before rollback.
     DELETE FROM payment WHERE booking_id IN (1001, 1008);
+    -- D-03.5 | Dependency-safe deletion | Remove matching instalment_plan records before rollback.
     DELETE FROM instalment_plan WHERE booking_id IN (1001, 1008);
+    -- D-03.6 | Dependency-safe deletion | Remove matching invoice records before rollback.
     DELETE FROM invoice WHERE booking_id IN (1001, 1008);
+    -- D-03.7 | Dependency-safe deletion | Remove matching booking records before rollback.
     DELETE FROM booking WHERE customer_id = 1001;
+    -- D-03.8 | Dependency-safe deletion | Remove matching customer records before rollback.
     DELETE FROM customer WHERE customer_id = 1001;
+    -- D-04 | Recovery | Restore the 15 deleted rows.
     ROLLBACK;
 END;
 /

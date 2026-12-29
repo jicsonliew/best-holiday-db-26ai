@@ -1,0 +1,653 @@
+01_build.sql
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+V001 Create the 20 refined ERD tables
+
+Table created.
+
+
+Comment created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+V002 Add the 22 approved foreign keys with ALTER TABLE
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+V003 Protect issued invoice totals and append-only audit rows
+
+Trigger created.
+
+
+Trigger created.
+
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK build applied 3 migrations.
+
+02_seed.sql
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+BH26_APP_CHECK fictional fixtures committed.
+
+03_verify.sql
+
+PL/SQL procedure successfully completed.
+
+
+SCHEMA_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+PDB_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+BH26_APP_CHECK
+FREEPDB1
+
+
+1 row selected.
+
+PASS S01: exact 20 tables, expected columns and nullability.
+
+PL/SQL procedure successfully completed.
+
+PASS S02: 20 primary keys, 15 unique constraints and 22 foreign keys.
+
+PL/SQL procedure successfully completed.
+
+
+Savepoint created.
+
+PASS S03 every seeded booking has at least one passenger
+PASS S03 one booking accepts two distinct passenger keys
+PASS S03 duplicate booking passenger (-1)
+PASS S04 agent and tour leader are optional
+PASS S04 mandatory handling staff (-1400)
+PASS S04 unknown handling staff (-2291)
+PASS S05 insurance defaults to unverified
+PASS S05 existing booking and customer with no matching passenger pair (-2291)
+PASS S05 one policy per passenger pair (-1)
+PASS S05 mandatory insurance booking key (-1400)
+PASS S05 mandatory insurance customer key (-1400)
+PASS S06 one invoice per booking (-1)
+PASS S06 one instalment plan per booking (-1)
+PASS S06 one cancellation per booking (-1)
+PASS S06 one refund per cancellation (-1)
+PASS S07 credit card excluded outside a fair (-2290)
+PASS S07 seeded fair credit-card payment accepted
+PASS S08 flight arrival earlier in UTC rejected (-2290)
+PASS S08 flight arrival later in UTC accepted
+PASS S09 confirmed departure fixture has ten active passengers
+PASS S09 booking 101 confirmed paid 1200 and outstanding 2100
+PASS S10 repricing preserves issued total
+PASS S10 direct total edit rejected (-20010)
+PASS S11 assessed charge, refundable balance and disbursement stored separately
+PASS S11 editing a payment does not recalculate historical amounts
+PASS S12 audit update rejected (-20011)
+PASS S12 audit delete rejected (-20011)
+PASS S12 insert audit has no old value (-20012)
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+Seed departure summary
+
+DEPARTURE_ID DEPARTURE_STATUS	CONFIRMED_PASSENGERS REMAINING_PLACES
+------------ ------------------ -------------------- ----------------
+	   1 CONFIRMED				  10		   14
+	   2 OPEN				   0		   22
+
+2 rows selected.
+
+Seed invoices and confirmed receipts
+
+INVOICE_NO	   INVOICE_TOTAL CONFIRMED_PAID GROSS_BALANCE
+------------------ ------------- -------------- -------------
+DEMO-INV-101		    3300	   1200 	 2100
+DEMO-INV-104		   12800	  12800 	    0
+
+2 rows selected.
+
+Seed cancellation and refund amounts
+
+BOOKING_ID CANCELLATION_CHARGE REFUNDABLE_AMOUNT REFUND_AMOUNT REFUND_LETTER_NO
+---------- ------------------- ----------------- ------------- ------------------
+       102		   120		     480	   480 DEMO-REF-001
+
+1 row selected.
+
+BH26_APP_CHECK Phase 1 Oracle verification passed.
+
+05_install_phase2.sql
+
+PL/SQL procedure successfully completed.
+
+V004 Create the Phase 2 operations package
+
+Package created.
+
+
+Package body created.
+
+V005 Create Phase 2 report views
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+No errors.
+No errors.
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK Phase 2 operations and report views installed.
+
+06_verify_phase2.sql
+
+PL/SQL procedure successfully completed.
+
+Phase 2 booking, capacity and first payment
+
+Savepoint created.
+
+PASS P01 register and reuse a normalized identity
+PASS P01 search returns the registered customer
+PASS P02 duplicate second passenger (-20106) left no partial rows
+PASS P02 empty booking (-20105) left no partial rows
+PASS P02 rejected deposit rolled back the new booking and its audit (-20104) left no partial rows
+PASS P02 duplicate receipt rolled back the combined operation (-1) left no partial rows
+PASS P03 atomic booking with a confirmed deposit
+PASS P04 a pending booking holds a seat and a failed party creates no rows (-20107) left no partial rows
+PASS P05 booking, second passenger and deposit completed
+PASS P05 agreed passenger prices include the single-room surcharge
+PASS P05 staff-attributed booking and deposit status audit
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+Phase 2 group confirmation, accounts, insurance and refunds
+
+Savepoint created.
+
+PASS P06 pending passengers do not count toward group confirmation (-20115)
+PASS P06 pending receipt is excluded from paid amount
+PASS P06 verifying a receipt confirms the booking
+PASS P07 balance requires group confirmation (-20109)
+PASS P07 group at leader threshold needs an assigned leader (-20115)
+PASS P07 eligible group confirmed with a leader
+PASS P08 instalment requires an approved plan (-20110)
+PASS P08 only a manager can approve a plan (-20101)
+PASS P08 plan cannot exceed outstanding amount (-20110)
+PASS P08 manager approved two monthly instalments totalling 500
+PASS P08 second plan rejected (-20110)
+PASS P09 second invoice rejected (-20112)
+PASS P09 sales staff cannot change prices (-20101)
+PASS P09 repricing preserves both agreed prices and the issued invoice
+PASS P10 caller rolled back a posted payment and its audit after a later failure
+PASS P10 reject instalments beyond the approved amount (-20110)
+PASS P10 additional instalment rejected (-20110)
+PASS P10 reject late payment confirmation above outstanding (-20111)
+PASS P10 rejected confirmation preserves the pending payment
+PASS P11 two passengers and five receipts yield paid 1500 and due 600
+PASS P11 invoice header remains one row with two legs and several receipts
+PASS P12 existing customer without the matching passenger is rejected (-20116)
+PASS P12 a remaining unverified passenger blocks document readiness
+PASS P12 two composite-key verified policies make documents ready
+PASS P13 day 14 uses the 40 percent tier
+PASS P13 overlapping tiers halt cancellation (-20113)
+PASS P13 missing tier halts cancellation (-20113)
+PASS P13 day 15 charges 20 percent of 1500 and records 1200 refundable
+PASS P13 cancellation released both reserved seats
+PASS P14 amount above refundable rejected without refund or audit (-20114)
+PASS P14 duplicate refund letter leaves no refund or audit (-1)
+PASS P14 failed composed refund left no disbursement or audit rows
+PASS P15 report separates charge 300, refundable 1200 and actual 1150
+PASS P15 refund amount and letter were audited with the staff actor
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+Phase 2 report assertions against the original seed
+PASS P16 JOIN and COUNT exclude cancelled seats and count passengers, not bookings
+PASS P16 provisional reservation is held but is not a confirmed passenger
+PASS P17 SUM and nested EXISTS return booking 101 once, paid 1200 and outstanding 2100
+PASS P18 cancellation/refund JOIN returns the seed assessment and actual payment
+PASS P18 three invoice headers, six flight lines and five confirmed receipt lines stay separate
+
+PL/SQL procedure successfully completed.
+
+Phase 2 default group thresholds
+
+Savepoint created.
+
+PASS P19 default group rejects confirmation at nine
+PASS P19 default group confirms at ten
+PASS P19 fifteen confirmed passengers are allowed without a leader
+PASS P19 sixteenth passenger requires a leader before the deposit confirms
+PASS P19 assigning a leader permits the sixteenth confirmed passenger
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+BH26_APP_CHECK Phase 2 verification passed.
+
+10_install_phase3.sql
+
+PL/SQL procedure successfully completed.
+
+V006 Create the narrow projections used by the staff app
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+V007 Add staff maintenance operations and focused staff views
+
+Package created.
+
+
+Package body created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK Phase 3 read views installed.

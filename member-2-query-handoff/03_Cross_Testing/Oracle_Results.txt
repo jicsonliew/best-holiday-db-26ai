@@ -1,0 +1,219 @@
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+BH26_GROUP_TEST / FREEPDB1
+
+T-J01
+SELECT b.booking_id, c.customer_name, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+ORDER BY b.booking_id;
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1000,"Lim Ah Chong","2026-11-05 00:00:00","CONFIRMED"
+1001,"Tan Siew Ling","2026-11-08 00:00:00","CONFIRMED"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","PENDING"
+1003,"Priya Raman","2026-10-20 00:00:00","CANCELLED"
+1004,"Chong Wei Lun","2026-11-22 00:00:00","CONFIRMED"
+1005,"Ng Hui Yin","2026-11-25 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","PENDING"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","2026-12-10 00:00:00","PENDING"
+1009,"Lim Siew Ling","2026-11-02 00:00:00","COMPLETED"
+1010,"Lim Ah Chong","2026-11-03 00:00:00","COMPLETED"
+
+11 rows selected.
+
+T-J02
+SELECT b.booking_id, p.package_name, p.destination, d.departure_date
+FROM booking b
+INNER JOIN departure d ON d.departure_id = b.departure_id
+INNER JOIN tour_package p ON p.package_id = d.package_id
+ORDER BY d.departure_date, b.booking_id;
+"BOOKING_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE"
+1009,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1010,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1003,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00"
+1002,"China Golden Route 7D","China","2027-02-10 00:00:00"
+1000,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1001,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1006,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1007,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1004,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1005,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1008,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+
+11 rows selected.
+
+T-J03
+SELECT bp.booking_id, c.customer_id, c.customer_name, r.room_type_name,
+       bp.price_at_booking
+FROM booking_passenger bp
+INNER JOIN customer c ON c.customer_id = bp.customer_id
+INNER JOIN room_type r ON r.room_type_id = bp.room_type_id
+ORDER BY bp.booking_id, c.customer_id;
+"BOOKING_ID","CUSTOMER_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1000,1000,"Lim Ah Chong","Twin",3688
+1001,1001,"Tan Siew Ling","Double",3688
+1001,1002,"Lim Siew Ling","Double",3688
+1001,1006,"Ng Hui Yin","Twin",3688
+1002,1003,"Muhammad Aiman bin Roslan","Triple",4038
+1003,1004,"Priya Raman","Single",4888
+1004,1005,"Chong Wei Lun","Twin",6888
+1005,1006,"Ng Hui Yin","Double",6888
+1006,1007,"Rajesh Kumar","Single",4888
+1007,1009,"Farah Izzati binti Omar","Twin",3688
+1008,1001,"Tan Siew Ling","Triple",7038
+1009,1002,"Lim Siew Ling","Twin",2688
+1010,1000,"Lim Ah Chong","Double",2688
+
+13 rows selected.
+
+T-J04
+SELECT c.customer_id, c.customer_name
+FROM customer c
+LEFT OUTER JOIN booking b ON b.customer_id = c.customer_id
+WHERE b.booking_id IS NULL
+ORDER BY c.customer_id;
+"CUSTOMER_ID","CUSTOMER_NAME"
+1008,"Wong Kar Kee"
+
+1 row selected.
+
+T-J05
+SELECT b.booking_id, s.staff_name, b.booking_status
+FROM booking b
+INNER JOIN staff s ON s.staff_id = b.staff_id
+ORDER BY b.booking_id;
+"BOOKING_ID","STAFF_NAME","BOOKING_STATUS"
+1000,"Phong Xiao Wei","CONFIRMED"
+1001,"Phong Xiao Wei","CONFIRMED"
+1002,"Phong Xiao Wei","PENDING"
+1003,"Lau Jing Ying","CANCELLED"
+1004,"Joyce Wong","CONFIRMED"
+1005,"Joyce Wong","CONFIRMED"
+1006,"Tan Mei Ling","PENDING"
+1007,"Tan Mei Ling","CONFIRMED"
+1008,"Phong Xiao Wei","PENDING"
+1009,"Phong Xiao Wei","COMPLETED"
+1010,"Phong Xiao Wei","COMPLETED"
+
+11 rows selected.
+
+T-J06
+SELECT b.booking_id, p.payment_id, p.receipt_number, p.payment_type,
+       p.payment_amount, p.payment_status
+FROM booking b
+INNER JOIN payment p ON p.booking_id = b.booking_id
+ORDER BY b.booking_id, p.payment_id;
+"BOOKING_ID","PAYMENT_ID","RECEIPT_NUMBER","PAYMENT_TYPE","PAYMENT_AMOUNT","PAYMENT_STATUS"
+1000,1000,"RCP-2026-0121","DEPOSIT",1000,"CONFIRMED"
+1000,1001,"RCP-2026-0122","BALANCE",2688,"CONFIRMED"
+1001,1002,"RCP-2026-0125","DEPOSIT",1000,"CONFIRMED"
+1002,1003,"RCP-2026-0130","DEPOSIT",500,"PENDING"
+1003,1004,"RCP-2026-0108","DEPOSIT",1000,"VOID"
+1004,1005,"RCP-2026-0141","DEPOSIT",2000,"CONFIRMED"
+1005,1006,"RCP-2026-0143","DEPOSIT",2000,"CONFIRMED"
+1007,1007,"RCP-2026-0150","DEPOSIT",1000,"CONFIRMED"
+1008,1008,"RCP-2026-0161","DEPOSIT",800,"PENDING"
+1009,1009,"RCP-2026-0111","DEPOSIT",1000,"CONFIRMED"
+1009,1010,"RCP-2026-0120","BALANCE",1688,"CONFIRMED"
+1010,1011,"RCP-2026-0112","DEPOSIT",1000,"CONFIRMED"
+1010,1012,"RCP-2026-0119","BALANCE",1688,"CONFIRMED"
+
+13 rows selected.
+
+T-A01
+SELECT c.customer_id, c.customer_name, COUNT(b.booking_id) AS total_bookings
+FROM customer c
+LEFT OUTER JOIN booking b ON b.customer_id = c.customer_id
+GROUP BY c.customer_id, c.customer_name
+ORDER BY total_bookings DESC, c.customer_id;
+"CUSTOMER_ID","CUSTOMER_NAME","TOTAL_BOOKINGS"
+1000,"Lim Ah Chong",2
+1001,"Tan Siew Ling",2
+1002,"Lim Siew Ling",1
+1003,"Muhammad Aiman bin Roslan",1
+1004,"Priya Raman",1
+1005,"Chong Wei Lun",1
+1006,"Ng Hui Yin",1
+1007,"Rajesh Kumar",1
+1009,"Farah Izzati binti Omar",1
+1008,"Wong Kar Kee",0
+
+10 rows selected.
+
+T-A02
+-- LIVE DEMO (SQL 3). Gross receipts include confirmed deposits and instalments before refunds.
+SELECT p.package_id, p.package_name,
+       COUNT(pay.payment_id) AS confirmed_payments,
+       COALESCE(SUM(pay.payment_amount), 0) AS gross_receipts
+FROM tour_package p
+LEFT OUTER JOIN departure d ON d.package_id = p.package_id
+LEFT OUTER JOIN booking b ON b.departure_id = d.departure_id
+LEFT OUTER JOIN payment pay ON pay.booking_id = b.booking_id
+                            AND pay.payment_status = 'CONFIRMED'
+GROUP BY p.package_id, p.package_name
+ORDER BY gross_receipts DESC, p.package_id;
+"PACKAGE_ID","PACKAGE_NAME","CONFIRMED_PAYMENTS","GROSS_RECEIPTS"
+1000,"China Golden Route 7D",4,5688
+1004,"Taiwan Leisure 6D",4,5376
+1002,"Japan Sakura Highlights 8D",2,4000
+1001,"Korea Winter Discovery 6D",0,0
+1003,"Vietnam Heritage 5D",0,0
+
+5 rows selected.
+
+T-A03
+SELECT p.package_id, p.package_name, COUNT(d.departure_id) AS departure_count,
+       ROUND(AVG(d.package_price), 2) AS avg_departure_price
+FROM tour_package p
+INNER JOIN departure d ON d.package_id = p.package_id
+GROUP BY p.package_id, p.package_name
+ORDER BY avg_departure_price DESC, p.package_id;
+"PACKAGE_ID","PACKAGE_NAME","DEPARTURE_COUNT","AVG_DEPARTURE_PRICE"
+1002,"Japan Sakura Highlights 8D",1,6888
+1001,"Korea Winter Discovery 6D",1,4288
+1000,"China Golden Route 7D",2,3788
+1004,"Taiwan Leisure 6D",1,2688
+1003,"Vietnam Heritage 5D",1,2388
+
+5 rows selected.
+
+T-A04
+SELECT r.room_type_id, r.room_type_name,
+       MIN(bp.price_at_booking) AS lowest_booked_price,
+       MAX(bp.price_at_booking) AS highest_booked_price
+FROM room_type r
+INNER JOIN booking_passenger bp ON bp.room_type_id = r.room_type_id
+GROUP BY r.room_type_id, r.room_type_name
+ORDER BY r.room_type_id;
+"ROOM_TYPE_ID","ROOM_TYPE_NAME","LOWEST_BOOKED_PRICE","HIGHEST_BOOKED_PRICE"
+1000,"Twin",2688,6888
+1001,"Double",2688,6888
+1002,"Triple",4038,7038
+1003,"Single",4888,4888
+
+4 rows selected.
+
+T-A05
+SELECT c.customer_id, c.customer_name, COUNT(b.booking_id) AS successful_bookings
+FROM customer c
+INNER JOIN booking b ON b.customer_id = c.customer_id
+WHERE b.booking_status IN ('CONFIRMED', 'COMPLETED')
+GROUP BY c.customer_id, c.customer_name
+HAVING COUNT(b.booking_id) >= 2
+ORDER BY successful_bookings DESC, c.customer_id;
+"CUSTOMER_ID","CUSTOMER_NAME","SUCCESSFUL_BOOKINGS"
+1000,"Lim Ah Chong",2
+
+1 row selected.
+
+T-A05-E
+SELECT c.customer_id, c.customer_name, COUNT(b.booking_id) AS successful_bookings
+FROM customer c
+INNER JOIN booking b ON b.customer_id = c.customer_id
+WHERE b.booking_status IN ('CONFIRMED', 'COMPLETED')
+GROUP BY c.customer_id, c.customer_name
+HAVING COUNT(b.booking_id) >= 5
+ORDER BY successful_bookings DESC, c.customer_id;
+no rows selected

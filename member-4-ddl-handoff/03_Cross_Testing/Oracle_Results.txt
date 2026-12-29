@@ -1,0 +1,114 @@
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+BH26_GROUP_TEST / FREEPDB1
+
+U-01
+UPDATE customer SET phone_number = '012-1234567' WHERE customer_id = 1006;
+012-7788990
+Rows: 1
+012-1234567
+
+U-02
+UPDATE departure SET package_price = 2588.00 WHERE departure_id = 1004;
+2388
+Rows: 1
+2588
+
+U-03
+UPDATE room_type SET extra_charge = extra_charge + 50 WHERE extra_charge > 0;
+Double=0, Single=600, Triple=150, Twin=0
+Rows: 2
+Double=0, Single=650, Triple=200, Twin=0
+
+U-04
+UPDATE booking SET booking_status = 'CONFIRMED'
+ WHERE booking_status = 'PENDING' AND booking_date < DATE '2026-12-01';
+1002=PENDING, 1006=PENDING, 1008=PENDING
+Rows: 2
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+U-05
+UPDATE insurance SET insurance_verified = 'Y' WHERE insurance_id = 1003;
+N
+Rows: 1
+Y
+
+U-06
+INSERT INTO audit_log (staff_id, table_name, record_id, column_name, action_type, old_value, new_value)
+ VALUES (1000, 'DEPARTURE', '1004', 'PACKAGE_PRICE', 'UPDATE', '2388', '2588');
+none
+Rows: 1
+1000 UPDATE 2388 to 2588
+
+D-01
+DELETE FROM audit_log WHERE table_name = 'DEPARTURE';
+BOOKING=1000, CANCELLATION=1000, DEPARTURE=1000, DEPARTURE=1004
+Rows: 2
+BOOKING=1000, CANCELLATION=1000
+
+D-02
+DELETE FROM customer WHERE customer_id = 1001;
+1001
+DELETE FROM customer WHERE customer_id = 1001
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (BH26_GROUP_TEST.FK_PASSENGER_CUSTOMER) violated - child record found
+Help: https://docs.oracle.com/error-help/db/ora-02292/
+
+
+1001
+
+D-03.1
+DELETE FROM insurance_family_member
+     WHERE insurance_id IN (SELECT insurance_id FROM insurance WHERE booking_id IN (1001, 1008));
+Rows: 2
+0
+
+D-03.2
+DELETE FROM insurance WHERE booking_id IN (1001, 1008);
+Rows: 2
+0
+
+D-03.3
+DELETE FROM booking_passenger WHERE booking_id IN (1001, 1008);
+Rows: 4
+0
+
+D-03.4
+DELETE FROM payment WHERE booking_id IN (1001, 1008);
+Rows: 2
+0
+
+D-03.5
+DELETE FROM instalment_plan WHERE booking_id IN (1001, 1008);
+Rows: 1
+0
+
+D-03.6
+DELETE FROM invoice WHERE booking_id IN (1001, 1008);
+Rows: 1
+0
+
+D-03.7
+DELETE FROM booking WHERE customer_id = 1001;
+Rows: 2
+0
+
+D-03.8
+DELETE FROM customer WHERE customer_id = 1001;
+Rows: 1
+0
+
+D-04
+ROLLBACK;
+2
+         2
+         4
+         2
+         1
+         1
+         2
+         1
+BOOKING=1000, CANCELLATION=1000
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING

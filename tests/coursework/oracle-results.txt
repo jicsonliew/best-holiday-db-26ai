@@ -1,0 +1,2012 @@
+[VERSION]
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+BH26_GROUP_TEST / FREEPDB1
+
+[EMPTY]
+0
+
+[CREATE]
+20
+       115
+        20
+        15
+        22
+         0
+
+[DESC-tour_package]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ PACKAGE_ID                                           NOT NULL NUMBER(10)
+ PACKAGE_NAME                                         NOT NULL VARCHAR2(120 CHAR)
+ DESTINATION                                          NOT NULL VARCHAR2(120 CHAR)
+ ITINERARY                                                     CLOB
+ HOTEL_NAME                                                    VARCHAR2(120 CHAR)
+ MEALS_INCLUDED                                                VARCHAR2(200 CHAR)
+ AIR_TICKET_INCLUDED                                  NOT NULL CHAR(1 CHAR)
+ ADMISSION_INCLUDED                                   NOT NULL CHAR(1 CHAR)
+
+[DESC-department]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ DEPARTMENT_ID                                        NOT NULL NUMBER(10)
+ DEPARTMENT_NAME                                      NOT NULL VARCHAR2(80 CHAR)
+
+[DESC-staff_role]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ ROLE_ID                                              NOT NULL NUMBER(10)
+ ROLE_NAME                                            NOT NULL VARCHAR2(80 CHAR)
+ ACCESS_LEVEL                                         NOT NULL VARCHAR2(40 CHAR)
+
+[DESC-staff]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ STAFF_ID                                             NOT NULL NUMBER(10)
+ DEPARTMENT_ID                                        NOT NULL NUMBER(10)
+ ROLE_ID                                              NOT NULL NUMBER(10)
+ STAFF_NAME                                           NOT NULL VARCHAR2(120 CHAR)
+ USERNAME                                             NOT NULL VARCHAR2(80 CHAR)
+ PASSWORD_HASH                                        NOT NULL VARCHAR2(255 CHAR)
+
+[DESC-departure]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ DEPARTURE_ID                                         NOT NULL NUMBER(10)
+ PACKAGE_ID                                           NOT NULL NUMBER(10)
+ TOUR_LEADER_ID                                                NUMBER(10)
+ DEPARTURE_DATE                                       NOT NULL DATE
+ RETURN_DATE                                          NOT NULL DATE
+ PACKAGE_PRICE                                        NOT NULL NUMBER(12,2)
+ MAXIMUM_CAPACITY                                     NOT NULL NUMBER(4)
+ MINIMUM_GROUP_SIZE                                   NOT NULL NUMBER(4)
+ TOUR_LEADER_MIN_SIZE                                 NOT NULL NUMBER(4)
+ DEPARTURE_STATUS                                     NOT NULL VARCHAR2(20 CHAR)
+
+[DESC-flight]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ FLIGHT_ID                                            NOT NULL NUMBER(10)
+ DEPARTURE_ID                                         NOT NULL NUMBER(10)
+ FLIGHT_LEG                                           NOT NULL VARCHAR2(10 CHAR)
+ FLIGHT_NO                                            NOT NULL VARCHAR2(16 CHAR)
+ DEPART_DATETIME                                      NOT NULL TIMESTAMP(6) WITH TIME ZONE
+ ARRIVE_DATETIME                                      NOT NULL TIMESTAMP(6) WITH TIME ZONE
+
+[DESC-customer]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ CUSTOMER_ID                                          NOT NULL NUMBER(10)
+ CUSTOMER_NAME                                        NOT NULL VARCHAR2(120 CHAR)
+ IC_NUMBER                                                     VARCHAR2(30 CHAR)
+ PHONE_NUMBER                                                  VARCHAR2(30 CHAR)
+ PASSPORT_NUMBER                                      NOT NULL VARCHAR2(30 CHAR)
+ PASSPORT_EXPIRY_DATE                                 NOT NULL DATE
+
+[DESC-agent]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ AGENT_ID                                             NOT NULL NUMBER(10)
+ AGENT_NAME                                           NOT NULL VARCHAR2(120 CHAR)
+ CONTACT_NUMBER                                                VARCHAR2(30 CHAR)
+
+[DESC-room_type]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ ROOM_TYPE_ID                                         NOT NULL NUMBER(10)
+ ROOM_TYPE_NAME                                       NOT NULL VARCHAR2(30 CHAR)
+ DESCRIPTION                                                   VARCHAR2(240 CHAR)
+ EXTRA_CHARGE                                         NOT NULL NUMBER(12,2)
+
+[DESC-booking]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ CUSTOMER_ID                                          NOT NULL NUMBER(10)
+ DEPARTURE_ID                                         NOT NULL NUMBER(10)
+ STAFF_ID                                             NOT NULL NUMBER(10)
+ AGENT_ID                                                      NUMBER(10)
+ BOOKING_DATE                                         NOT NULL DATE
+ BOOKING_STATUS                                       NOT NULL VARCHAR2(20 CHAR)
+
+[DESC-booking_passenger]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ CUSTOMER_ID                                          NOT NULL NUMBER(10)
+ ROOM_TYPE_ID                                         NOT NULL NUMBER(10)
+ PRICE_AT_BOOKING                                     NOT NULL NUMBER(12,2)
+
+[DESC-insurance]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ INSURANCE_ID                                         NOT NULL NUMBER(10)
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ CUSTOMER_ID                                          NOT NULL NUMBER(10)
+ POLICY_NO                                            NOT NULL VARCHAR2(40 CHAR)
+ INSURANCE_VERIFIED                                   NOT NULL CHAR(1 CHAR)
+
+[DESC-insurance_family_member]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ FAMILY_MEMBER_ID                                     NOT NULL NUMBER(10)
+ INSURANCE_ID                                         NOT NULL NUMBER(10)
+ MEMBER_NAME                                          NOT NULL VARCHAR2(120 CHAR)
+ RELATIONSHIP                                                  VARCHAR2(60 CHAR)
+ PASSPORT_NUMBER                                               VARCHAR2(30 CHAR)
+
+[DESC-payment]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ PAYMENT_ID                                           NOT NULL NUMBER(10)
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ RECEIPT_NUMBER                                                VARCHAR2(40 CHAR)
+ PAYMENT_DATE                                         NOT NULL DATE
+ PAYMENT_TYPE                                         NOT NULL VARCHAR2(12 CHAR)
+ PAYMENT_AMOUNT                                       NOT NULL NUMBER(12,2)
+ PAYMENT_METHOD                                       NOT NULL VARCHAR2(20 CHAR)
+ PAYMENT_CONTEXT                                      NOT NULL VARCHAR2(16 CHAR)
+ PAYMENT_STATUS                                       NOT NULL VARCHAR2(16 CHAR)
+
+[DESC-instalment_plan]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ INSTALMENT_PLAN_ID                                   NOT NULL NUMBER(10)
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ APPROVED_BY_STAFF_ID                                 NOT NULL NUMBER(10)
+ APPROVAL_DATE                                        NOT NULL DATE
+ FIRST_INSTALMENT_DUE_DATE                            NOT NULL DATE
+ NUMBER_OF_INSTALMENTS                                NOT NULL NUMBER(4)
+ AGREED_PLAN_AMOUNT                                   NOT NULL NUMBER(12,2)
+
+[DESC-invoice]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ INVOICE_NO                                           NOT NULL VARCHAR2(40 CHAR)
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ ISSUE_DATE                                           NOT NULL DATE
+ TERMS_VERSION                                        NOT NULL VARCHAR2(40 CHAR)
+ INVOICE_TOTAL                                        NOT NULL NUMBER(12,2)
+
+[DESC-cancellation_policy]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ POLICY_ID                                            NOT NULL NUMBER(10)
+ MIN_DAYS_BEFORE_DEPARTURE                            NOT NULL NUMBER(5)
+ MAX_DAYS_BEFORE_DEPARTURE                                     NUMBER(5)
+ CHARGE_PERCENTAGE                                    NOT NULL NUMBER(5,2)
+
+[DESC-cancellation]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ CANCELLATION_ID                                      NOT NULL NUMBER(10)
+ BOOKING_ID                                           NOT NULL NUMBER(10)
+ POLICY_ID                                            NOT NULL NUMBER(10)
+ CANCELLATION_DATE                                    NOT NULL DATE
+ CANCELLATION_REASON                                           VARCHAR2(300 CHAR)
+ CANCELLATION_CHARGE                                  NOT NULL NUMBER(12,2)
+ REFUNDABLE_AMOUNT                                    NOT NULL NUMBER(12,2)
+
+[DESC-refund]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ REFUND_ID                                            NOT NULL NUMBER(10)
+ CANCELLATION_ID                                      NOT NULL NUMBER(10)
+ REFUND_DATE                                          NOT NULL DATE
+ REFUND_AMOUNT                                        NOT NULL NUMBER(12,2)
+ REFUND_LETTER_NO                                     NOT NULL VARCHAR2(40 CHAR)
+
+[DESC-audit_log]
+Name                                                  Null?    Type
+ ---------------------------------------------------- -------- -----------------------------------
+ AUDIT_ID                                             NOT NULL NUMBER(10)
+ STAFF_ID                                             NOT NULL NUMBER(10)
+ TABLE_NAME                                           NOT NULL VARCHAR2(128 CHAR)
+ RECORD_ID                                            NOT NULL VARCHAR2(200 CHAR)
+ COLUMN_NAME                                          NOT NULL VARCHAR2(128 CHAR)
+ ACTION_TYPE                                          NOT NULL VARCHAR2(6 CHAR)
+ OLD_VALUE                                                     CLOB
+ NEW_VALUE                                                     CLOB
+ ACTION_DATETIME                                      NOT NULL TIMESTAMP(6) WITH TIME ZONE
+
+[ALTERADD]
+1                20
+
+[ALTERMODIFY]
+1                40
+
+[ALTERDROP]
+0
+
+[DROPPED]
+0
+
+[REBUILT]
+20
+       115
+        20
+        15
+        22
+         0
+
+[SEED]
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+department                        4
+staff_role                        3
+staff                             6
+tour_package                      5
+departure                         6
+flight                           12
+customer                         10
+agent                             3
+room_type                         4
+booking                          11
+booking_passenger                13
+payment                          13
+instalment_plan                   1
+invoice                           6
+cancellation_policy               4
+cancellation                      1
+refund                            1
+insurance                         5
+insurance_family_member           2
+audit_log                         3
+
+20 rows selected.
+
+
+Commit complete.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+[COUNTS]
+tour_package                     5
+department                       4
+staff_role                       3
+staff                            6
+departure                        6
+flight                          12
+customer                        10
+agent                            3
+room_type                        4
+booking                         11
+booking_passenger               13
+insurance                        5
+insurance_family_member          2
+payment                         13
+instalment_plan                  1
+invoice                          6
+cancellation_policy              4
+cancellation                     1
+refund                           1
+audit_log                        3
+
+[M1-X01]
+ORA-01400: cannot insert NULL into ("BH26_GROUP_TEST"."DEPARTMENT"."DEPARTMENT_NAME")
+         0
+
+[M1-X02]
+ORA-00001: unique constraint (BH26_GROUP_TEST.UQ_DEPARTMENT_NAME) violated on table BH26_GROUP_TEST.DEPARTMENT columns (DEPARTMENT_NAME)
+ORA-03301: (ORA-00001 details) row with column values (DEPARTMENT_NAME:'Account') already exists
+         0
+
+[M1-X03]
+ORA-02291: integrity constraint (BH26_GROUP_TEST.FK_STAFF_DEPARTMENT) violated - parent key not found
+         0
+
+[M1-X04]
+ORA-02290: check constraint (BH26_GROUP_TEST.CK_DEPARTURE_PRICE) violated
+         2388
+
+[M1-X05]
+1004
+         0
+
+[T-J01]
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1000,"Lim Ah Chong","2026-11-05 00:00:00","CONFIRMED"
+1001,"Tan Siew Ling","2026-11-08 00:00:00","CONFIRMED"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","PENDING"
+1003,"Priya Raman","2026-10-20 00:00:00","CANCELLED"
+1004,"Chong Wei Lun","2026-11-22 00:00:00","CONFIRMED"
+1005,"Ng Hui Yin","2026-11-25 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","PENDING"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","2026-12-10 00:00:00","PENDING"
+1009,"Lim Siew Ling","2026-11-02 00:00:00","COMPLETED"
+1010,"Lim Ah Chong","2026-11-03 00:00:00","COMPLETED"
+
+11 rows selected.
+
+[T-J02]
+"BOOKING_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE"
+1009,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1010,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1003,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00"
+1002,"China Golden Route 7D","China","2027-02-10 00:00:00"
+1000,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1001,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1006,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1007,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1004,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1005,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1008,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+
+11 rows selected.
+
+[T-J03]
+"BOOKING_ID","CUSTOMER_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1000,1000,"Lim Ah Chong","Twin",3688
+1001,1001,"Tan Siew Ling","Double",3688
+1001,1002,"Lim Siew Ling","Double",3688
+1001,1006,"Ng Hui Yin","Twin",3688
+1002,1003,"Muhammad Aiman bin Roslan","Triple",4038
+1003,1004,"Priya Raman","Single",4888
+1004,1005,"Chong Wei Lun","Twin",6888
+1005,1006,"Ng Hui Yin","Double",6888
+1006,1007,"Rajesh Kumar","Single",4888
+1007,1009,"Farah Izzati binti Omar","Twin",3688
+1008,1001,"Tan Siew Ling","Triple",7038
+1009,1002,"Lim Siew Ling","Twin",2688
+1010,1000,"Lim Ah Chong","Double",2688
+
+13 rows selected.
+
+[T-J04]
+"CUSTOMER_ID","CUSTOMER_NAME"
+1008,"Wong Kar Kee"
+
+1 row selected.
+
+[T-J05]
+"BOOKING_ID","STAFF_NAME","BOOKING_STATUS"
+1000,"Phong Xiao Wei","CONFIRMED"
+1001,"Phong Xiao Wei","CONFIRMED"
+1002,"Phong Xiao Wei","PENDING"
+1003,"Lau Jing Ying","CANCELLED"
+1004,"Joyce Wong","CONFIRMED"
+1005,"Joyce Wong","CONFIRMED"
+1006,"Tan Mei Ling","PENDING"
+1007,"Tan Mei Ling","CONFIRMED"
+1008,"Phong Xiao Wei","PENDING"
+1009,"Phong Xiao Wei","COMPLETED"
+1010,"Phong Xiao Wei","COMPLETED"
+
+11 rows selected.
+
+[T-J06]
+"BOOKING_ID","PAYMENT_ID","RECEIPT_NUMBER","PAYMENT_TYPE","PAYMENT_AMOUNT","PAYMENT_STATUS"
+1000,1000,"RCP-2026-0121","DEPOSIT",1000,"CONFIRMED"
+1000,1001,"RCP-2026-0122","BALANCE",2688,"CONFIRMED"
+1001,1002,"RCP-2026-0125","DEPOSIT",1000,"CONFIRMED"
+1002,1003,"RCP-2026-0130","DEPOSIT",500,"PENDING"
+1003,1004,"RCP-2026-0108","DEPOSIT",1000,"VOID"
+1004,1005,"RCP-2026-0141","DEPOSIT",2000,"CONFIRMED"
+1005,1006,"RCP-2026-0143","DEPOSIT",2000,"CONFIRMED"
+1007,1007,"RCP-2026-0150","DEPOSIT",1000,"CONFIRMED"
+1008,1008,"RCP-2026-0161","DEPOSIT",800,"PENDING"
+1009,1009,"RCP-2026-0111","DEPOSIT",1000,"CONFIRMED"
+1009,1010,"RCP-2026-0120","BALANCE",1688,"CONFIRMED"
+1010,1011,"RCP-2026-0112","DEPOSIT",1000,"CONFIRMED"
+1010,1012,"RCP-2026-0119","BALANCE",1688,"CONFIRMED"
+
+13 rows selected.
+
+[T-A01]
+"CUSTOMER_ID","CUSTOMER_NAME","TOTAL_BOOKINGS"
+1000,"Lim Ah Chong",2
+1001,"Tan Siew Ling",2
+1002,"Lim Siew Ling",1
+1003,"Muhammad Aiman bin Roslan",1
+1004,"Priya Raman",1
+1005,"Chong Wei Lun",1
+1006,"Ng Hui Yin",1
+1007,"Rajesh Kumar",1
+1009,"Farah Izzati binti Omar",1
+1008,"Wong Kar Kee",0
+
+10 rows selected.
+
+[T-A02]
+"PACKAGE_ID","PACKAGE_NAME","CONFIRMED_PAYMENTS","GROSS_RECEIPTS"
+1000,"China Golden Route 7D",4,5688
+1004,"Taiwan Leisure 6D",4,5376
+1002,"Japan Sakura Highlights 8D",2,4000
+1001,"Korea Winter Discovery 6D",0,0
+1003,"Vietnam Heritage 5D",0,0
+
+5 rows selected.
+
+[T-A03]
+"PACKAGE_ID","PACKAGE_NAME","DEPARTURE_COUNT","AVG_DEPARTURE_PRICE"
+1002,"Japan Sakura Highlights 8D",1,6888
+1001,"Korea Winter Discovery 6D",1,4288
+1000,"China Golden Route 7D",2,3788
+1004,"Taiwan Leisure 6D",1,2688
+1003,"Vietnam Heritage 5D",1,2388
+
+5 rows selected.
+
+[T-A04]
+"ROOM_TYPE_ID","ROOM_TYPE_NAME","LOWEST_BOOKED_PRICE","HIGHEST_BOOKED_PRICE"
+1000,"Twin",2688,6888
+1001,"Double",2688,6888
+1002,"Triple",4038,7038
+1003,"Single",4888,4888
+
+4 rows selected.
+
+[T-A05]
+"CUSTOMER_ID","CUSTOMER_NAME","SUCCESSFUL_BOOKINGS"
+1000,"Lim Ah Chong",2
+
+1 row selected.
+
+[T-A05-E]
+no rows selected
+
+[M3-X01]
+"CUSTOMER_ID","CUSTOMER_NAME","IC_NUMBER","PHONE_NUMBER"
+1000,"Lim Ah Chong","900101-14-5671","012-3344551"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112"
+
+2 rows selected.
+
+[M3-X02]
+"PACKAGE_ID","PACKAGE_NAME","DESTINATION","HOTEL_NAME"
+1002,"Japan Sakura Highlights 8D","Japan","Shinagawa Prince Tokyo"
+
+1 row selected.
+
+[M3-X03]
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE","DEPARTURE_STATUS"
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288,"OPEN"
+1000,"China Golden Route 7D","2027-02-10 00:00:00",3888,"OPEN"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",3688,"CONFIRMED"
+
+3 rows selected.
+
+[M3-X04]
+"DEPARTURE_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE","PACKAGE_PRICE"
+1000,"China Golden Route 7D","China","2027-02-10 00:00:00",3888
+1002,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+[M3-X05]
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","PENDING"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","PENDING"
+
+2 rows selected.
+
+[M3-X06]
+"PAYMENT_ID","BOOKING_ID","RECEIPT_NUMBER","PAYMENT_DATE","PAYMENT_AMOUNT","PAYMENT_METHOD","PAYMENT_STATUS"
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00",500,"BANK_TRANSFER","PENDING"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00",800,"BANK_TRANSFER","PENDING"
+
+2 rows selected.
+
+[M3-X07]
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+1003,"Muhammad Aiman bin Roslan","019-2211344","D45678901","2027-06-08 00:00:00"
+1007,"Rajesh Kumar","018-6677002","H89012345","2027-08-12 00:00:00"
+
+2 rows selected.
+
+[M3-X08]
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1000,"Lim Ah Chong","012-3344551"
+1001,"Tan Siew Ling","013-5566778"
+1005,"Chong Wei Lun","011-3344556"
+1006,"Ng Hui Yin","012-7788990"
+1007,"Rajesh Kumar","018-6677002"
+1009,"Farah Izzati binti Omar","011-4455667"
+
+6 rows selected.
+
+[M3-X09]
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1008,"Wong Kar Kee","014-1122339"
+
+1 row selected.
+
+[M3-X10]
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+
+1 row selected.
+
+[M3-X11]
+"BOOKING_ID","CUSTOMER_NAME","DEPARTURE_DATE","BOOKING_STATUS"
+1005,"Ng Hui Yin","2027-04-01 00:00:00","CONFIRMED"
+
+1 row selected.
+
+[M3-X12]
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE"
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",6888
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+[M3-X13]
+"BOOKING_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1005,"Ng Hui Yin","Double",6888
+1008,"Tan Siew Ling","Triple",7038
+1004,"Chong Wei Lun","Twin",6888
+
+3 rows selected.
+
+[M3-X14]
+"STAFF_ID","STAFF_NAME","USERNAME"
+1000,"Lau Jing Ying","jingying"
+
+1 row selected.
+
+[M3-X15]
+View created.
+
+[M3-X16]
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","SEATS_BOOKED","SEATS_LEFT"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",6,18
+1005,"Taiwan Leisure 6D","2026-12-20 00:00:00",2,20
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",3,21
+1000,"China Golden Route 7D","2027-02-10 00:00:00",1,23
+
+4 rows selected.
+
+[M3-X17]
+View created.
+
+[M3-X18]
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","PENDING"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","PENDING"
+1008,"Tan Siew Ling","013-5566778","2026-12-10 00:00:00","PENDING"
+
+3 rows selected.
+
+[M3-E01]
+no rows selected
+
+[M3-E02]
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE","DEPARTURE_STATUS"
+9001,"China Golden Route 7D","2027-01-01 00:00:00",1000,"OPEN"
+9002,"China Golden Route 7D","2027-03-31 12:00:00",1000,"OPEN"
+
+2 rows selected.
+
+[M3-E03]
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+9001,"Lim Ah Chong","012-3344551","2026-11-01 00:00:00","PENDING"
+9002,"Lim Ah Chong","012-3344551","2026-11-30 12:00:00","PENDING"
+
+2 rows selected.
+
+[M3-E04]
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+9001,"Test A",,"TEST1","2027-01-01 00:00:00"
+9002,"Test B",,"TEST2","2027-12-31 12:00:00"
+
+2 rows selected.
+
+[M3-E05]
+"DEPARTURE_ID","SEATS_BOOKED","SEATS_LEFT"
+1002,0,22
+
+1 row selected.
+
+[M3-E06]
+"TABLE_NAME","COLUMN_NAME","NULLABLE"
+"BOOKING_PASSENGER","CUSTOMER_ID","N"
+
+1 row selected.
+
+[U-01]
+012-7788990
+Rows: 1
+012-1234567
+
+[U-02]
+2388
+Rows: 1
+2588
+
+[U-03]
+Double=0, Single=600, Triple=150, Twin=0
+Rows: 2
+Double=0, Single=650, Triple=200, Twin=0
+
+[U-04]
+1002=PENDING, 1006=PENDING, 1008=PENDING
+Rows: 2
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+[U-05]
+N
+Rows: 1
+Y
+
+[U-06]
+none
+Rows: 1
+1000 UPDATE 2388 to 2588
+
+[D-01]
+BOOKING=1000, CANCELLATION=1000, DEPARTURE=1000, DEPARTURE=1004
+Rows: 2
+BOOKING=1000, CANCELLATION=1000
+
+[D-02]
+1001
+DELETE FROM customer WHERE customer_id = 1001
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (BH26_GROUP_TEST.FK_PASSENGER_CUSTOMER) violated - child record found
+Help: https://docs.oracle.com/error-help/db/ora-02292/
+
+
+1001
+
+[PRE]
+2
+         2
+         4
+         2
+         1
+         1
+         2
+         1
+BOOKING=1000, CANCELLATION=1000
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+[TRACE]
+
+
+[D-03.1]
+Rows: 2
+0
+
+[D-03.2]
+Rows: 2
+0
+
+[D-03.3]
+Rows: 4
+0
+
+[D-03.4]
+Rows: 2
+0
+
+[D-03.5]
+Rows: 1
+0
+
+[D-03.6]
+Rows: 1
+0
+
+[D-03.7]
+Rows: 2
+0
+
+[D-03.8]
+Rows: 1
+0
+
+[D-04]
+2
+         2
+         4
+         2
+         1
+         1
+         2
+         1
+BOOKING=1000, CANCELLATION=1000
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+[REPLAY]
+2
+         2
+         4
+         2
+         1
+         1
+         2
+         1
+BOOKING=1000, CANCELLATION=1000
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+[END]
+department                        4
+staff_role                        3
+staff                             6
+tour_package                      5
+departure                         6
+flight                           12
+customer                         10
+agent                             3
+room_type                         4
+booking                          11
+booking_passenger                13
+payment                          13
+instalment_plan                   1
+invoice                           6
+cancellation_policy               4
+cancellation                      1
+refund                            1
+insurance                         5
+insurance_family_member           2
+audit_log                         3
+
+[04]
+"CUSTOMER_NAME","PHONE_NUMBER"
+"Ng Hui Yin","012-7788990"
+
+1 row selected.
+
+
+1 row updated.
+
+"CUSTOMER_NAME","PHONE_NUMBER"
+"Ng Hui Yin","012-1234567"
+
+1 row selected.
+
+"DEPARTURE_ID","PACKAGE_PRICE"
+1004,2388
+
+1 row selected.
+
+
+1 row updated.
+
+"DEPARTURE_ID","PACKAGE_PRICE"
+1004,2588
+
+1 row selected.
+
+"ROOM_TYPE_NAME","EXTRA_CHARGE"
+"Triple",150
+"Single",600
+
+2 rows selected.
+
+
+2 rows updated.
+
+"ROOM_TYPE_NAME","EXTRA_CHARGE"
+"Triple",200
+"Single",650
+
+2 rows selected.
+
+"BOOKING_ID","BOOKING_DATE","BOOKING_STATUS"
+1002,"2026-11-15 00:00:00","PENDING"
+1006,"2026-11-28 00:00:00","PENDING"
+
+2 rows selected.
+
+
+2 rows updated.
+
+"BOOKING_ID","BOOKING_DATE","BOOKING_STATUS"
+1000,"2026-11-05 00:00:00","CONFIRMED"
+1001,"2026-11-08 00:00:00","CONFIRMED"
+1002,"2026-11-15 00:00:00","CONFIRMED"
+1003,"2026-10-20 00:00:00","CANCELLED"
+1004,"2026-11-22 00:00:00","CONFIRMED"
+1005,"2026-11-25 00:00:00","CONFIRMED"
+1006,"2026-11-28 00:00:00","CONFIRMED"
+1009,"2026-11-02 00:00:00","COMPLETED"
+1010,"2026-11-03 00:00:00","COMPLETED"
+
+9 rows selected.
+
+"INSURANCE_ID","POLICY_NO","INSURANCE_VERIFIED"
+1003,"INS-TRV-2026-0304","N"
+
+1 row selected.
+
+
+1 row updated.
+
+"INSURANCE_ID","POLICY_NO","INSURANCE_VERIFIED"
+1003,"INS-TRV-2026-0304","Y"
+
+1 row selected.
+
+
+1 row created.
+
+"AUDIT_ID","STAFF_ID","TABLE_NAME","RECORD_ID","COLUMN_NAME","ACTION_TYPE","OLD_VALUE","NEW_VALUE"
+1003,1000,"DEPARTURE","1004","PACKAGE_PRICE","UPDATE","2388","2588"
+
+1 row selected.
+
+"AUDIT_DEPARTURE_ROWS"
+2
+
+1 row selected.
+
+
+2 rows deleted.
+
+"AUDIT_DEPARTURE_ROWS"
+0
+
+1 row selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME"
+1001,"Tan Siew Ling"
+
+1 row selected.
+
+
+Commit complete.
+
+D-02: ORA-02292: integrity constraint (BH26_GROUP_TEST.FK_PASSENGER_CUSTOMER) violated - child record found
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+"CUSTOMER_ID","CUSTOMER_NAME"
+1001,"Tan Siew Ling"
+
+1 row selected.
+
+"BOOKING_ID","CUSTOMER_ID","BOOKING_STATUS"
+1001,1001,"CONFIRMED"
+1008,1001,"PENDING"
+
+2 rows selected.
+
+"PAYMENTS_RESTORED"
+2
+
+1 row selected.
+
+"DEPARTMENT_ID","DEPARTMENT_NAME"
+1000,"Account"
+1001,"Operation"
+1002,"Sales"
+1003,"Marketing"
+
+4 rows selected.
+
+"ROLE_ID","ROLE_NAME","ACCESS_LEVEL"
+1000,"Manager","FULL"
+1001,"Executive","EDIT"
+1002,"Clerk","VIEW"
+
+3 rows selected.
+
+"STAFF_ID","DEPARTMENT_ID","ROLE_ID","STAFF_NAME","USERNAME","PASSWORD_HASH"
+1000,1002,1000,"Lau Jing Ying","jingying","demo_hash_1"
+1001,1002,1001,"Phong Xiao Wei","xiaowei","demo_hash_2"
+1002,1001,1001,"Joyce Wong","joyce","demo_hash_3"
+1003,1000,1001,"Daniel Goh","daniel","demo_hash_4"
+1004,1003,1001,"Liew Jicson","jicson","demo_hash_5"
+1005,1002,1002,"Tan Mei Ling","meiling","demo_hash_6"
+
+6 rows selected.
+
+"PACKAGE_ID","PACKAGE_NAME","DESTINATION","ITINERARY","HOTEL_NAME","MEALS_INCLUDED","AIR_TICKET_INCLUDED","ADMISSION_INCLUDED"
+1000,"China Golden Route 7D","China","Beijing - Xian - Shanghai, 7 days, Forbidden City, Terracotta Army, The Bund","Grand Metropark Beijing","3 meals daily","Y","Y"
+1001,"Korea Winter Discovery 6D","South Korea","Seoul - Nami Island - Ski Resort, 6 days, Gyeongbokgung, ski session","Coex InterContinental Seoul","3 meals daily","Y","Y"
+1002,"Japan Sakura Highlights 8D","Japan","Tokyo - Mount Fuji - Kyoto - Osaka, 8 days, cherry blossom season","Shinagawa Prince Tokyo","3 meals daily","Y","Y"
+1003,"Vietnam Heritage 5D","Vietnam","Hanoi - Ha Long Bay cruise, 5 days, limestone karsts, water puppet show","Melia Hanoi","Breakfast and lunch","Y","Y"
+1004,"Taiwan Leisure 6D","Taiwan","Taipei - Jiufen - Taroko Gorge, 6 days, night markets, hot springs","Palais De Chine Taipei","3 meals daily","Y","Y"
+
+5 rows selected.
+
+"DEPARTURE_ID","PACKAGE_ID","TOUR_LEADER_ID","DEPARTURE_DATE","RETURN_DATE","PACKAGE_PRICE","MAXIMUM_CAPACITY","MINIMUM_GROUP_SIZE","TOUR_LEADER_MIN_SIZE","DEPARTURE_STATUS"
+1000,1000,,"2027-02-10 00:00:00","2027-02-16 00:00:00",3888,24,10,16,"OPEN"
+1001,1000,1000,"2027-03-17 00:00:00","2027-03-23 00:00:00",3688,24,10,16,"CONFIRMED"
+1002,1001,,"2027-01-12 00:00:00","2027-01-17 00:00:00",4288,22,10,16,"OPEN"
+1003,1002,1000,"2027-04-01 00:00:00","2027-04-08 00:00:00",6888,24,10,16,"CONFIRMED"
+1004,1003,,"2027-05-06 00:00:00","2027-05-10 00:00:00",2588,20,10,16,"OPEN"
+1005,1004,,"2026-12-20 00:00:00","2026-12-25 00:00:00",2688,22,10,16,"COMPLETED"
+
+6 rows selected.
+
+"FLIGHT_ID","DEPARTURE_ID","FLIGHT_LEG","FLIGHT_NO","DEPART_DATETIME","ARRIVE_DATETIME"
+1000,1000,"OUTBOUND","MH366","10-FEB-27 09.30.00.000000 AM +08:00","10-FEB-27 04.05.00.000000 PM +08:00"
+1001,1000,"RETURN","MH367","16-FEB-27 06.20.00.000000 PM +08:00","17-FEB-27 12.10.00.000000 AM +08:00"
+1002,1001,"OUTBOUND","MH366","17-MAR-27 09.30.00.000000 AM +08:00","17-MAR-27 04.05.00.000000 PM +08:00"
+1003,1001,"RETURN","MH367","23-MAR-27 06.20.00.000000 PM +08:00","24-MAR-27 12.10.00.000000 AM +08:00"
+1004,1002,"OUTBOUND","KE9812","12-JAN-27 11.55.00.000000 PM +08:00","13-JAN-27 07.15.00.000000 AM +09:00"
+1005,1002,"RETURN","KE9813","17-JAN-27 08.40.00.000000 PM +09:00","18-JAN-27 02.30.00.000000 AM +08:00"
+1006,1003,"OUTBOUND","NH840","01-APR-27 08.15.00.000000 AM +08:00","01-APR-27 03.45.00.000000 PM +09:00"
+1007,1003,"RETURN","NH841","08-APR-27 05.30.00.000000 PM +09:00","08-APR-27 11.20.00.000000 PM +08:00"
+1008,1004,"OUTBOUND","VN680","06-MAY-27 10.10.00.000000 AM +08:00","06-MAY-27 12.15.00.000000 PM +07:00"
+1009,1004,"RETURN","VN681","10-MAY-27 03.30.00.000000 PM +07:00","10-MAY-27 07.25.00.000000 PM +08:00"
+1010,1005,"OUTBOUND","CI524","20-DEC-26 01.45.00.000000 PM +08:00","20-DEC-26 06.20.00.000000 PM +08:00"
+1011,1005,"RETURN","CI525","25-DEC-26 09.05.00.000000 PM +08:00","26-DEC-26 01.40.00.000000 AM +08:00"
+
+12 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","IC_NUMBER","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+1000,"Lim Ah Chong","900101-14-5671","012-3344551","A12345678","2029-03-15 00:00:00"
+1001,"Tan Siew Ling","920522-14-7023","013-5566778","B23456789","2028-11-02 00:00:00"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112","C34567890","2030-01-20 00:00:00"
+1003,"Muhammad Aiman bin Roslan","980310-14-3341","019-2211344","D45678901","2027-06-08 00:00:00"
+1004,"Priya Raman","950818-14-0092","016-4433220","E56789012","2029-09-30 00:00:00"
+1005,"Chong Wei Lun","900226-14-6612","011-3344556","F67890123","2028-04-17 00:00:00"
+1006,"Ng Hui Yin","970614-14-2278","012-1234567","G78901234","2031-02-25 00:00:00"
+1007,"Rajesh Kumar",,"018-6677002","H89012345","2027-08-12 00:00:00"
+1008,"Wong Kar Kee","930903-14-8854","014-1122339","I90123456","2030-07-04 00:00:00"
+1009,"Farah Izzati binti Omar","010021-14-0029","011-4455667","J01234567","2028-12-01 00:00:00"
+
+10 rows selected.
+
+"AGENT_ID","AGENT_NAME","CONTACT_NUMBER"
+1000,"Sunshine Travel & Tours","03-7788 2244"
+1001,"M Happy Vacations","03-9123 5566"
+1002,"Cuti-Cuti Travel Depot","012-334 1188"
+
+3 rows selected.
+
+"ROOM_TYPE_ID","ROOM_TYPE_NAME","DESCRIPTION","EXTRA_CHARGE"
+1000,"Twin","Two single beds, shared by two travellers",0
+1001,"Double","One large bed, shared by two travellers",0
+1002,"Triple","Three single beds, shared by three travellers",200
+1003,"Single","Stay alone, no sharing",650
+
+4 rows selected.
+
+"BOOKING_ID","CUSTOMER_ID","DEPARTURE_ID","STAFF_ID","AGENT_ID","BOOKING_DATE","BOOKING_STATUS"
+1000,1000,1001,1001,,"2026-11-05 00:00:00","CONFIRMED"
+1001,1001,1001,1001,,"2026-11-08 00:00:00","CONFIRMED"
+1002,1003,1000,1001,,"2026-11-15 00:00:00","CONFIRMED"
+1003,1004,1002,1000,1000,"2026-10-20 00:00:00","CANCELLED"
+1004,1005,1003,1002,,"2026-11-22 00:00:00","CONFIRMED"
+1005,1006,1003,1002,1001,"2026-11-25 00:00:00","CONFIRMED"
+1006,1007,1001,1005,,"2026-11-28 00:00:00","CONFIRMED"
+1007,1009,1001,1005,1002,"2026-12-01 00:00:00","CONFIRMED"
+1008,1001,1003,1001,,"2026-12-10 00:00:00","PENDING"
+1009,1002,1005,1001,,"2026-11-02 00:00:00","COMPLETED"
+1010,1000,1005,1001,,"2026-11-03 00:00:00","COMPLETED"
+
+11 rows selected.
+
+"BOOKING_ID","CUSTOMER_ID","ROOM_TYPE_ID","PRICE_AT_BOOKING"
+1000,1000,1000,3688
+1001,1001,1001,3688
+1001,1002,1001,3688
+1001,1006,1000,3688
+1002,1003,1002,4038
+1003,1004,1003,4888
+1004,1005,1000,6888
+1005,1006,1001,6888
+1006,1007,1003,4888
+1007,1009,1000,3688
+1008,1001,1002,7038
+1009,1002,1000,2688
+1010,1000,1001,2688
+
+13 rows selected.
+
+"PAYMENT_ID","BOOKING_ID","RECEIPT_NUMBER","PAYMENT_DATE","PAYMENT_TYPE","PAYMENT_AMOUNT","PAYMENT_METHOD","PAYMENT_CONTEXT","PAYMENT_STATUS"
+1000,1000,"RCP-2026-0121","2026-11-06 00:00:00","DEPOSIT",1000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1001,1000,"RCP-2026-0122","2026-12-05 00:00:00","BALANCE",2688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1002,1001,"RCP-2026-0125","2026-11-09 00:00:00","DEPOSIT",1000,"CASH","STANDARD","CONFIRMED"
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00","DEPOSIT",500,"BANK_TRANSFER","STANDARD","PENDING"
+1004,1003,"RCP-2026-0108","2026-10-21 00:00:00","DEPOSIT",1000,"CHEQUE","STANDARD","VOID"
+1005,1004,"RCP-2026-0141","2026-11-23 00:00:00","DEPOSIT",2000,"CREDIT_CARD","TRAVEL_FAIR","CONFIRMED"
+1006,1005,"RCP-2026-0143","2026-11-26 00:00:00","DEPOSIT",2000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1007,1007,"RCP-2026-0150","2026-12-02 00:00:00","DEPOSIT",1000,"CASH","STANDARD","CONFIRMED"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00","DEPOSIT",800,"BANK_TRANSFER","STANDARD","PENDING"
+1009,1009,"RCP-2026-0111","2026-11-03 00:00:00","DEPOSIT",1000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1010,1009,"RCP-2026-0120","2026-11-20 00:00:00","BALANCE",1688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1011,1010,"RCP-2026-0112","2026-11-04 00:00:00","DEPOSIT",1000,"CHEQUE","STANDARD","CONFIRMED"
+1012,1010,"RCP-2026-0119","2026-11-19 00:00:00","BALANCE",1688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+
+13 rows selected.
+
+"INSTALMENT_PLAN_ID","BOOKING_ID","APPROVED_BY_STAFF_ID","APPROVAL_DATE","FIRST_INSTALMENT_DUE_DATE","NUMBER_OF_INSTALMENTS","AGREED_PLAN_AMOUNT"
+1000,1001,1000,"2026-11-09 00:00:00","2026-12-09 00:00:00",8,11064
+
+1 row selected.
+
+"INVOICE_NO","BOOKING_ID","ISSUE_DATE","TERMS_VERSION","INVOICE_TOTAL"
+"INV-2026-0001",1000,"2026-11-06 00:00:00","T&C v2026-08",3688
+"INV-2026-0002",1001,"2026-11-09 00:00:00","T&C v2026-08",11064
+"INV-2026-0003",1004,"2026-11-23 00:00:00","T&C v2026-08",6888
+"INV-2026-0004",1005,"2026-11-26 00:00:00","T&C v2026-08",6888
+"INV-2026-0005",1009,"2026-11-03 00:00:00","T&C v2026-08",2688
+"INV-2026-0006",1010,"2026-11-04 00:00:00","T&C v2026-08",2688
+
+6 rows selected.
+
+"POLICY_ID","MIN_DAYS_BEFORE_DEPARTURE","MAX_DAYS_BEFORE_DEPARTURE","CHARGE_PERCENTAGE"
+1000,60,,10
+1001,30,59,30
+1002,14,29,50
+1003,0,13,90
+
+4 rows selected.
+
+"CANCELLATION_ID","BOOKING_ID","POLICY_ID","CANCELLATION_DATE","CANCELLATION_REASON","CANCELLATION_CHARGE","REFUNDABLE_AMOUNT"
+1000,1003,1000,"2026-11-20 00:00:00","Customer decided not to travel; personal reasons",488.8,511.2
+
+1 row selected.
+
+"REFUND_ID","CANCELLATION_ID","REFUND_DATE","REFUND_AMOUNT","REFUND_LETTER_NO"
+1000,1000,"2026-11-25 00:00:00",511.2,"REF-2026-0021"
+
+1 row selected.
+
+"INSURANCE_ID","BOOKING_ID","CUSTOMER_ID","POLICY_NO","INSURANCE_VERIFIED"
+1000,1000,1000,"INS-TRV-2026-0301","Y"
+1001,1001,1001,"INS-TRV-2026-0302","Y"
+1002,1001,1002,"INS-TRV-2026-0303","Y"
+1003,1005,1006,"INS-TRV-2026-0304","Y"
+1004,1009,1002,"INS-TRV-2026-0305","Y"
+
+5 rows selected.
+
+"FAMILY_MEMBER_ID","INSURANCE_ID","MEMBER_NAME","RELATIONSHIP","PASSPORT_NUMBER"
+1000,1001,"Tan Wei Ming","Son","K12345699"
+1001,1001,"Tan Ah Kow","Father","L12345700"
+
+2 rows selected.
+
+"AUDIT_ID","STAFF_ID","TABLE_NAME","RECORD_ID","COLUMN_NAME","ACTION_TYPE","OLD_VALUE","NEW_VALUE","ACTION_DATETIME"
+1001,1001,"BOOKING","1000","BOOKING_STATUS","UPDATE","PENDING","CONFIRMED","29-DEC-26 06.26.48.966816 AM +00:00"
+1002,1000,"CANCELLATION","1000","REFUNDABLE_AMOUNT","INSERT",,"511.20","29-DEC-26 06.26.48.967701 AM +00:00"
+
+2 rows selected.
+
+[05]
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1000,"Lim Ah Chong","2026-11-05 00:00:00","CONFIRMED"
+1001,"Tan Siew Ling","2026-11-08 00:00:00","CONFIRMED"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","CONFIRMED"
+1003,"Priya Raman","2026-10-20 00:00:00","CANCELLED"
+1004,"Chong Wei Lun","2026-11-22 00:00:00","CONFIRMED"
+1005,"Ng Hui Yin","2026-11-25 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","CONFIRMED"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","2026-12-10 00:00:00","PENDING"
+1009,"Lim Siew Ling","2026-11-02 00:00:00","COMPLETED"
+1010,"Lim Ah Chong","2026-11-03 00:00:00","COMPLETED"
+
+11 rows selected.
+
+"BOOKING_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE"
+1009,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1010,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1003,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00"
+1002,"China Golden Route 7D","China","2027-02-10 00:00:00"
+1000,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1001,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1006,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1007,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1004,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1005,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1008,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+
+11 rows selected.
+
+"BOOKING_ID","CUSTOMER_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1000,1000,"Lim Ah Chong","Twin",3688
+1001,1001,"Tan Siew Ling","Double",3688
+1001,1002,"Lim Siew Ling","Double",3688
+1001,1006,"Ng Hui Yin","Twin",3688
+1002,1003,"Muhammad Aiman bin Roslan","Triple",4038
+1003,1004,"Priya Raman","Single",4888
+1004,1005,"Chong Wei Lun","Twin",6888
+1005,1006,"Ng Hui Yin","Double",6888
+1006,1007,"Rajesh Kumar","Single",4888
+1007,1009,"Farah Izzati binti Omar","Twin",3688
+1008,1001,"Tan Siew Ling","Triple",7038
+1009,1002,"Lim Siew Ling","Twin",2688
+1010,1000,"Lim Ah Chong","Double",2688
+
+13 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME"
+1008,"Wong Kar Kee"
+
+1 row selected.
+
+"BOOKING_ID","STAFF_NAME","BOOKING_STATUS"
+1000,"Phong Xiao Wei","CONFIRMED"
+1001,"Phong Xiao Wei","CONFIRMED"
+1002,"Phong Xiao Wei","CONFIRMED"
+1003,"Lau Jing Ying","CANCELLED"
+1004,"Joyce Wong","CONFIRMED"
+1005,"Joyce Wong","CONFIRMED"
+1006,"Tan Mei Ling","CONFIRMED"
+1007,"Tan Mei Ling","CONFIRMED"
+1008,"Phong Xiao Wei","PENDING"
+1009,"Phong Xiao Wei","COMPLETED"
+1010,"Phong Xiao Wei","COMPLETED"
+
+11 rows selected.
+
+"BOOKING_ID","PAYMENT_ID","RECEIPT_NUMBER","PAYMENT_TYPE","PAYMENT_AMOUNT","PAYMENT_STATUS"
+1000,1000,"RCP-2026-0121","DEPOSIT",1000,"CONFIRMED"
+1000,1001,"RCP-2026-0122","BALANCE",2688,"CONFIRMED"
+1001,1002,"RCP-2026-0125","DEPOSIT",1000,"CONFIRMED"
+1002,1003,"RCP-2026-0130","DEPOSIT",500,"PENDING"
+1003,1004,"RCP-2026-0108","DEPOSIT",1000,"VOID"
+1004,1005,"RCP-2026-0141","DEPOSIT",2000,"CONFIRMED"
+1005,1006,"RCP-2026-0143","DEPOSIT",2000,"CONFIRMED"
+1007,1007,"RCP-2026-0150","DEPOSIT",1000,"CONFIRMED"
+1008,1008,"RCP-2026-0161","DEPOSIT",800,"PENDING"
+1009,1009,"RCP-2026-0111","DEPOSIT",1000,"CONFIRMED"
+1009,1010,"RCP-2026-0120","BALANCE",1688,"CONFIRMED"
+1010,1011,"RCP-2026-0112","DEPOSIT",1000,"CONFIRMED"
+1010,1012,"RCP-2026-0119","BALANCE",1688,"CONFIRMED"
+
+13 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","TOTAL_BOOKINGS"
+1000,"Lim Ah Chong",2
+1001,"Tan Siew Ling",2
+1002,"Lim Siew Ling",1
+1003,"Muhammad Aiman bin Roslan",1
+1004,"Priya Raman",1
+1005,"Chong Wei Lun",1
+1006,"Ng Hui Yin",1
+1007,"Rajesh Kumar",1
+1009,"Farah Izzati binti Omar",1
+1008,"Wong Kar Kee",0
+
+10 rows selected.
+
+"PACKAGE_ID","PACKAGE_NAME","CONFIRMED_PAYMENTS","GROSS_RECEIPTS"
+1000,"China Golden Route 7D",4,5688
+1004,"Taiwan Leisure 6D",4,5376
+1002,"Japan Sakura Highlights 8D",2,4000
+1001,"Korea Winter Discovery 6D",0,0
+1003,"Vietnam Heritage 5D",0,0
+
+5 rows selected.
+
+"PACKAGE_ID","PACKAGE_NAME","DEPARTURE_COUNT","AVG_DEPARTURE_PRICE"
+1002,"Japan Sakura Highlights 8D",1,6888
+1001,"Korea Winter Discovery 6D",1,4288
+1000,"China Golden Route 7D",2,3788
+1004,"Taiwan Leisure 6D",1,2688
+1003,"Vietnam Heritage 5D",1,2588
+
+5 rows selected.
+
+"ROOM_TYPE_ID","ROOM_TYPE_NAME","LOWEST_BOOKED_PRICE","HIGHEST_BOOKED_PRICE"
+1000,"Twin",2688,6888
+1001,"Double",2688,6888
+1002,"Triple",4038,7038
+1003,"Single",4888,4888
+
+4 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","SUCCESSFUL_BOOKINGS"
+1000,"Lim Ah Chong",2
+
+1 row selected.
+
+[06]
+"CUSTOMER_ID","CUSTOMER_NAME","IC_NUMBER","PHONE_NUMBER"
+1000,"Lim Ah Chong","900101-14-5671","012-3344551"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112"
+
+2 rows selected.
+
+"PACKAGE_ID","PACKAGE_NAME","DESTINATION","HOTEL_NAME"
+1002,"Japan Sakura Highlights 8D","Japan","Shinagawa Prince Tokyo"
+
+1 row selected.
+
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE","DEPARTURE_STATUS"
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288,"OPEN"
+1000,"China Golden Route 7D","2027-02-10 00:00:00",3888,"OPEN"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",3688,"CONFIRMED"
+
+3 rows selected.
+
+"DEPARTURE_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE","PACKAGE_PRICE"
+1000,"China Golden Route 7D","China","2027-02-10 00:00:00",3888
+1002,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+
+no rows selected
+
+"PAYMENT_ID","BOOKING_ID","RECEIPT_NUMBER","PAYMENT_DATE","PAYMENT_AMOUNT","PAYMENT_METHOD","PAYMENT_STATUS"
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00",500,"BANK_TRANSFER","PENDING"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00",800,"BANK_TRANSFER","PENDING"
+
+2 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+1003,"Muhammad Aiman bin Roslan","019-2211344","D45678901","2027-06-08 00:00:00"
+1007,"Rajesh Kumar","018-6677002","H89012345","2027-08-12 00:00:00"
+
+2 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1000,"Lim Ah Chong","012-3344551"
+1001,"Tan Siew Ling","013-5566778"
+1005,"Chong Wei Lun","011-3344556"
+1006,"Ng Hui Yin","012-1234567"
+1007,"Rajesh Kumar","018-6677002"
+1009,"Farah Izzati binti Omar","011-4455667"
+
+6 rows selected.
+
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1008,"Wong Kar Kee","014-1122339"
+
+1 row selected.
+
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","CONFIRMED"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+
+3 rows selected.
+
+
+no rows selected
+
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE"
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",6888
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+"BOOKING_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1005,"Ng Hui Yin","Double",6888
+1008,"Tan Siew Ling","Triple",7038
+1004,"Chong Wei Lun","Twin",6888
+
+3 rows selected.
+
+"STAFF_ID","STAFF_NAME","USERNAME"
+1000,"Lau Jing Ying","jingying"
+
+1 row selected.
+
+
+View created.
+
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","SEATS_BOOKED","SEATS_LEFT"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",6,18
+1005,"Taiwan Leisure 6D","2026-12-20 00:00:00",2,20
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",3,21
+1000,"China Golden Route 7D","2027-02-10 00:00:00",1,23
+
+4 rows selected.
+
+
+View created.
+
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","013-5566778","2026-12-10 00:00:00","PENDING"
+
+3 rows selected.
+
+[FINAL]
+2
+         2
+         4
+         2
+         1
+         1
+         2
+         1
+BOOKING=1000, CANCELLATION=1000
+1002=CONFIRMED, 1006=CONFIRMED, 1008=PENDING
+
+[FINAL_COUNTS]
+tour_package                     5
+department                       4
+staff_role                       3
+staff                            6
+departure                        6
+flight                          12
+customer                        10
+agent                            3
+room_type                        4
+booking                         11
+booking_passenger               13
+insurance                        5
+insurance_family_member          2
+payment                         13
+instalment_plan                  1
+invoice                          6
+cancellation_policy              4
+cancellation                     1
+refund                           1
+audit_log                        2
+
+[GROUP]
+"Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0"
+01 - Build the twenty tables
+02 - Run ALTER and DROP examples, then rebuild
+03 - Load the fictional seed
+"department",4
+"staff_role",3
+"staff",6
+"tour_package",5
+"departure",6
+"flight",12
+"customer",10
+"agent",3
+"room_type",4
+"booking",11
+"booking_passenger",13
+"payment",13
+"instalment_plan",1
+"invoice",6
+"cancellation_policy",4
+"cancellation",1
+"refund",1
+"insurance",5
+"insurance_family_member",2
+"audit_log",3
+04 - Apply the changes and demonstrate rollback
+"Ng Hui Yin","012-7788990"
+"Ng Hui Yin","012-1234567"
+1004,2388
+1004,2588
+"Triple",150
+"Single",600
+"Triple",200
+"Single",650
+1002,"2026-11-15 00:00:00","PENDING"
+1006,"2026-11-28 00:00:00","PENDING"
+1000,"2026-11-05 00:00:00","CONFIRMED"
+1001,"2026-11-08 00:00:00","CONFIRMED"
+1002,"2026-11-15 00:00:00","CONFIRMED"
+1003,"2026-10-20 00:00:00","CANCELLED"
+1004,"2026-11-22 00:00:00","CONFIRMED"
+1005,"2026-11-25 00:00:00","CONFIRMED"
+1006,"2026-11-28 00:00:00","CONFIRMED"
+1009,"2026-11-02 00:00:00","COMPLETED"
+1010,"2026-11-03 00:00:00","COMPLETED"
+1003,"INS-TRV-2026-0304","N"
+1003,"INS-TRV-2026-0304","Y"
+1003,1000,"DEPARTURE","1004","PACKAGE_PRICE","UPDATE","2388","2588"
+2
+0
+1001,"Tan Siew Ling"
+D-02: ORA-02292: integrity constraint (BH26_GROUP_TEST.FK_PASSENGER_CUSTOMER) violated - child record found
+1001,"Tan Siew Ling"
+1001,1001,"CONFIRMED"
+1008,1001,"PENDING"
+2
+1000,"Account"
+1001,"Operation"
+1002,"Sales"
+1003,"Marketing"
+1000,"Manager","FULL"
+1001,"Executive","EDIT"
+1002,"Clerk","VIEW"
+1000,1002,1000,"Lau Jing Ying","jingying","demo_hash_1"
+1001,1002,1001,"Phong Xiao Wei","xiaowei","demo_hash_2"
+1002,1001,1001,"Joyce Wong","joyce","demo_hash_3"
+1003,1000,1001,"Daniel Goh","daniel","demo_hash_4"
+1004,1003,1001,"Liew Jicson","jicson","demo_hash_5"
+1005,1002,1002,"Tan Mei Ling","meiling","demo_hash_6"
+1000,"China Golden Route 7D","China","Beijing - Xian - Shanghai, 7 days, Forbidden City, Terracotta Army, The Bund","Grand Metropark Beijing","3 meals daily","Y","Y"
+1001,"Korea Winter Discovery 6D","South Korea","Seoul - Nami Island - Ski Resort, 6 days, Gyeongbokgung, ski session","Coex InterContinental Seoul","3 meals daily","Y","Y"
+1002,"Japan Sakura Highlights 8D","Japan","Tokyo - Mount Fuji - Kyoto - Osaka, 8 days, cherry blossom season","Shinagawa Prince Tokyo","3 meals daily","Y","Y"
+1003,"Vietnam Heritage 5D","Vietnam","Hanoi - Ha Long Bay cruise, 5 days, limestone karsts, water puppet show","Melia Hanoi","Breakfast and lunch","Y","Y"
+1004,"Taiwan Leisure 6D","Taiwan","Taipei - Jiufen - Taroko Gorge, 6 days, night markets, hot springs","Palais De Chine Taipei","3 meals daily","Y","Y"
+1000,1000,,"2027-02-10 00:00:00","2027-02-16 00:00:00",3888,24,10,16,"OPEN"
+1001,1000,1000,"2027-03-17 00:00:00","2027-03-23 00:00:00",3688,24,10,16,"CONFIRMED"
+1002,1001,,"2027-01-12 00:00:00","2027-01-17 00:00:00",4288,22,10,16,"OPEN"
+1003,1002,1000,"2027-04-01 00:00:00","2027-04-08 00:00:00",6888,24,10,16,"CONFIRMED"
+1004,1003,,"2027-05-06 00:00:00","2027-05-10 00:00:00",2588,20,10,16,"OPEN"
+1005,1004,,"2026-12-20 00:00:00","2026-12-25 00:00:00",2688,22,10,16,"COMPLETED"
+1000,1000,"OUTBOUND","MH366","10-FEB-27 09.30.00.000000 AM +08:00","10-FEB-27 04.05.00.000000 PM +08:00"
+1001,1000,"RETURN","MH367","16-FEB-27 06.20.00.000000 PM +08:00","17-FEB-27 12.10.00.000000 AM +08:00"
+1002,1001,"OUTBOUND","MH366","17-MAR-27 09.30.00.000000 AM +08:00","17-MAR-27 04.05.00.000000 PM +08:00"
+1003,1001,"RETURN","MH367","23-MAR-27 06.20.00.000000 PM +08:00","24-MAR-27 12.10.00.000000 AM +08:00"
+1004,1002,"OUTBOUND","KE9812","12-JAN-27 11.55.00.000000 PM +08:00","13-JAN-27 07.15.00.000000 AM +09:00"
+1005,1002,"RETURN","KE9813","17-JAN-27 08.40.00.000000 PM +09:00","18-JAN-27 02.30.00.000000 AM +08:00"
+1006,1003,"OUTBOUND","NH840","01-APR-27 08.15.00.000000 AM +08:00","01-APR-27 03.45.00.000000 PM +09:00"
+1007,1003,"RETURN","NH841","08-APR-27 05.30.00.000000 PM +09:00","08-APR-27 11.20.00.000000 PM +08:00"
+1008,1004,"OUTBOUND","VN680","06-MAY-27 10.10.00.000000 AM +08:00","06-MAY-27 12.15.00.000000 PM +07:00"
+1009,1004,"RETURN","VN681","10-MAY-27 03.30.00.000000 PM +07:00","10-MAY-27 07.25.00.000000 PM +08:00"
+1010,1005,"OUTBOUND","CI524","20-DEC-26 01.45.00.000000 PM +08:00","20-DEC-26 06.20.00.000000 PM +08:00"
+1011,1005,"RETURN","CI525","25-DEC-26 09.05.00.000000 PM +08:00","26-DEC-26 01.40.00.000000 AM +08:00"
+1000,"Lim Ah Chong","900101-14-5671","012-3344551","A12345678","2029-03-15 00:00:00"
+1001,"Tan Siew Ling","920522-14-7023","013-5566778","B23456789","2028-11-02 00:00:00"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112","C34567890","2030-01-20 00:00:00"
+1003,"Muhammad Aiman bin Roslan","980310-14-3341","019-2211344","D45678901","2027-06-08 00:00:00"
+1004,"Priya Raman","950818-14-0092","016-4433220","E56789012","2029-09-30 00:00:00"
+1005,"Chong Wei Lun","900226-14-6612","011-3344556","F67890123","2028-04-17 00:00:00"
+1006,"Ng Hui Yin","970614-14-2278","012-1234567","G78901234","2031-02-25 00:00:00"
+1007,"Rajesh Kumar",,"018-6677002","H89012345","2027-08-12 00:00:00"
+1008,"Wong Kar Kee","930903-14-8854","014-1122339","I90123456","2030-07-04 00:00:00"
+1009,"Farah Izzati binti Omar","010021-14-0029","011-4455667","J01234567","2028-12-01 00:00:00"
+1000,"Sunshine Travel & Tours","03-7788 2244"
+1001,"M Happy Vacations","03-9123 5566"
+1002,"Cuti-Cuti Travel Depot","012-334 1188"
+1000,"Twin","Two single beds, shared by two travellers",0
+1001,"Double","One large bed, shared by two travellers",0
+1002,"Triple","Three single beds, shared by three travellers",200
+1003,"Single","Stay alone, no sharing",650
+1000,1000,1001,1001,,"2026-11-05 00:00:00","CONFIRMED"
+1001,1001,1001,1001,,"2026-11-08 00:00:00","CONFIRMED"
+1002,1003,1000,1001,,"2026-11-15 00:00:00","CONFIRMED"
+1003,1004,1002,1000,1000,"2026-10-20 00:00:00","CANCELLED"
+1004,1005,1003,1002,,"2026-11-22 00:00:00","CONFIRMED"
+1005,1006,1003,1002,1001,"2026-11-25 00:00:00","CONFIRMED"
+1006,1007,1001,1005,,"2026-11-28 00:00:00","CONFIRMED"
+1007,1009,1001,1005,1002,"2026-12-01 00:00:00","CONFIRMED"
+1008,1001,1003,1001,,"2026-12-10 00:00:00","PENDING"
+1009,1002,1005,1001,,"2026-11-02 00:00:00","COMPLETED"
+1010,1000,1005,1001,,"2026-11-03 00:00:00","COMPLETED"
+1000,1000,1000,3688
+1001,1001,1001,3688
+1001,1002,1001,3688
+1001,1006,1000,3688
+1002,1003,1002,4038
+1003,1004,1003,4888
+1004,1005,1000,6888
+1005,1006,1001,6888
+1006,1007,1003,4888
+1007,1009,1000,3688
+1008,1001,1002,7038
+1009,1002,1000,2688
+1010,1000,1001,2688
+1000,1000,"RCP-2026-0121","2026-11-06 00:00:00","DEPOSIT",1000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1001,1000,"RCP-2026-0122","2026-12-05 00:00:00","BALANCE",2688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1002,1001,"RCP-2026-0125","2026-11-09 00:00:00","DEPOSIT",1000,"CASH","STANDARD","CONFIRMED"
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00","DEPOSIT",500,"BANK_TRANSFER","STANDARD","PENDING"
+1004,1003,"RCP-2026-0108","2026-10-21 00:00:00","DEPOSIT",1000,"CHEQUE","STANDARD","VOID"
+1005,1004,"RCP-2026-0141","2026-11-23 00:00:00","DEPOSIT",2000,"CREDIT_CARD","TRAVEL_FAIR","CONFIRMED"
+1006,1005,"RCP-2026-0143","2026-11-26 00:00:00","DEPOSIT",2000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1007,1007,"RCP-2026-0150","2026-12-02 00:00:00","DEPOSIT",1000,"CASH","STANDARD","CONFIRMED"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00","DEPOSIT",800,"BANK_TRANSFER","STANDARD","PENDING"
+1009,1009,"RCP-2026-0111","2026-11-03 00:00:00","DEPOSIT",1000,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1010,1009,"RCP-2026-0120","2026-11-20 00:00:00","BALANCE",1688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1011,1010,"RCP-2026-0112","2026-11-04 00:00:00","DEPOSIT",1000,"CHEQUE","STANDARD","CONFIRMED"
+1012,1010,"RCP-2026-0119","2026-11-19 00:00:00","BALANCE",1688,"BANK_TRANSFER","STANDARD","CONFIRMED"
+1000,1001,1000,"2026-11-09 00:00:00","2026-12-09 00:00:00",8,11064
+"INV-2026-0001",1000,"2026-11-06 00:00:00","T&C v2026-08",3688
+"INV-2026-0002",1001,"2026-11-09 00:00:00","T&C v2026-08",11064
+"INV-2026-0003",1004,"2026-11-23 00:00:00","T&C v2026-08",6888
+"INV-2026-0004",1005,"2026-11-26 00:00:00","T&C v2026-08",6888
+"INV-2026-0005",1009,"2026-11-03 00:00:00","T&C v2026-08",2688
+"INV-2026-0006",1010,"2026-11-04 00:00:00","T&C v2026-08",2688
+1000,60,,10
+1001,30,59,30
+1002,14,29,50
+1003,0,13,90
+1000,1003,1000,"2026-11-20 00:00:00","Customer decided not to travel; personal reasons",488.8,511.2
+1000,1000,"2026-11-25 00:00:00",511.2,"REF-2026-0021"
+1000,1000,1000,"INS-TRV-2026-0301","Y"
+1001,1001,1001,"INS-TRV-2026-0302","Y"
+1002,1001,1002,"INS-TRV-2026-0303","Y"
+1003,1005,1006,"INS-TRV-2026-0304","Y"
+1004,1009,1002,"INS-TRV-2026-0305","Y"
+1000,1001,"Tan Wei Ming","Son","K12345699"
+1001,1001,"Tan Ah Kow","Father","L12345700"
+1001,1001,"BOOKING","1000","BOOKING_STATUS","UPDATE","PENDING","CONFIRMED","29-DEC-26 06.26.43.052280 AM +00:00"
+1002,1000,"CANCELLATION","1000","REFUNDABLE_AMOUNT","INSERT",,"511.20","29-DEC-26 06.26.43.053756 AM +00:00"
+05 - Joins and aggregates
+1000,"Lim Ah Chong","2026-11-05 00:00:00","CONFIRMED"
+1001,"Tan Siew Ling","2026-11-08 00:00:00","CONFIRMED"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","CONFIRMED"
+1003,"Priya Raman","2026-10-20 00:00:00","CANCELLED"
+1004,"Chong Wei Lun","2026-11-22 00:00:00","CONFIRMED"
+1005,"Ng Hui Yin","2026-11-25 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","CONFIRMED"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","2026-12-10 00:00:00","PENDING"
+1009,"Lim Siew Ling","2026-11-02 00:00:00","COMPLETED"
+1010,"Lim Ah Chong","2026-11-03 00:00:00","COMPLETED"
+1009,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1010,"Taiwan Leisure 6D","Taiwan","2026-12-20 00:00:00"
+1003,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00"
+1002,"China Golden Route 7D","China","2027-02-10 00:00:00"
+1000,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1001,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1006,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1007,"China Golden Route 7D","China","2027-03-17 00:00:00"
+1004,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1005,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1008,"Japan Sakura Highlights 8D","Japan","2027-04-01 00:00:00"
+1000,1000,"Lim Ah Chong","Twin",3688
+1001,1001,"Tan Siew Ling","Double",3688
+1001,1002,"Lim Siew Ling","Double",3688
+1001,1006,"Ng Hui Yin","Twin",3688
+1002,1003,"Muhammad Aiman bin Roslan","Triple",4038
+1003,1004,"Priya Raman","Single",4888
+1004,1005,"Chong Wei Lun","Twin",6888
+1005,1006,"Ng Hui Yin","Double",6888
+1006,1007,"Rajesh Kumar","Single",4888
+1007,1009,"Farah Izzati binti Omar","Twin",3688
+1008,1001,"Tan Siew Ling","Triple",7038
+1009,1002,"Lim Siew Ling","Twin",2688
+1010,1000,"Lim Ah Chong","Double",2688
+1008,"Wong Kar Kee"
+1000,"Phong Xiao Wei","CONFIRMED"
+1001,"Phong Xiao Wei","CONFIRMED"
+1002,"Phong Xiao Wei","CONFIRMED"
+1003,"Lau Jing Ying","CANCELLED"
+1004,"Joyce Wong","CONFIRMED"
+1005,"Joyce Wong","CONFIRMED"
+1006,"Tan Mei Ling","CONFIRMED"
+1007,"Tan Mei Ling","CONFIRMED"
+1008,"Phong Xiao Wei","PENDING"
+1009,"Phong Xiao Wei","COMPLETED"
+1010,"Phong Xiao Wei","COMPLETED"
+1000,1000,"RCP-2026-0121","DEPOSIT",1000,"CONFIRMED"
+1000,1001,"RCP-2026-0122","BALANCE",2688,"CONFIRMED"
+1001,1002,"RCP-2026-0125","DEPOSIT",1000,"CONFIRMED"
+1002,1003,"RCP-2026-0130","DEPOSIT",500,"PENDING"
+1003,1004,"RCP-2026-0108","DEPOSIT",1000,"VOID"
+1004,1005,"RCP-2026-0141","DEPOSIT",2000,"CONFIRMED"
+1005,1006,"RCP-2026-0143","DEPOSIT",2000,"CONFIRMED"
+1007,1007,"RCP-2026-0150","DEPOSIT",1000,"CONFIRMED"
+1008,1008,"RCP-2026-0161","DEPOSIT",800,"PENDING"
+1009,1009,"RCP-2026-0111","DEPOSIT",1000,"CONFIRMED"
+1009,1010,"RCP-2026-0120","BALANCE",1688,"CONFIRMED"
+1010,1011,"RCP-2026-0112","DEPOSIT",1000,"CONFIRMED"
+1010,1012,"RCP-2026-0119","BALANCE",1688,"CONFIRMED"
+1000,"Lim Ah Chong",2
+1001,"Tan Siew Ling",2
+1002,"Lim Siew Ling",1
+1003,"Muhammad Aiman bin Roslan",1
+1004,"Priya Raman",1
+1005,"Chong Wei Lun",1
+1006,"Ng Hui Yin",1
+1007,"Rajesh Kumar",1
+1009,"Farah Izzati binti Omar",1
+1008,"Wong Kar Kee",0
+1000,"China Golden Route 7D",4,5688
+1004,"Taiwan Leisure 6D",4,5376
+1002,"Japan Sakura Highlights 8D",2,4000
+1001,"Korea Winter Discovery 6D",0,0
+1003,"Vietnam Heritage 5D",0,0
+1002,"Japan Sakura Highlights 8D",1,6888
+1001,"Korea Winter Discovery 6D",1,4288
+1000,"China Golden Route 7D",2,3788
+1004,"Taiwan Leisure 6D",1,2688
+1003,"Vietnam Heritage 5D",1,2588
+1000,"Twin",2688,6888
+1001,"Double",2688,6888
+1002,"Triple",4038,7038
+1003,"Single",4888,4888
+1000,"Lim Ah Chong",2
+06 - Searches, nested queries and views
+1000,"Lim Ah Chong","900101-14-5671","012-3344551"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112"
+1002,"Japan Sakura Highlights 8D","Japan","Shinagawa Prince Tokyo"
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288,"OPEN"
+1000,"China Golden Route 7D","2027-02-10 00:00:00",3888,"OPEN"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",3688,"CONFIRMED"
+1000,"China Golden Route 7D","China","2027-02-10 00:00:00",3888
+1002,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00",4288
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00",500,"BANK_TRANSFER","PENDING"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00",800,"BANK_TRANSFER","PENDING"
+1003,"Muhammad Aiman bin Roslan","019-2211344","D45678901","2027-06-08 00:00:00"
+1007,"Rajesh Kumar","018-6677002","H89012345","2027-08-12 00:00:00"
+1000,"Lim Ah Chong","012-3344551"
+1001,"Tan Siew Ling","013-5566778"
+1005,"Chong Wei Lun","011-3344556"
+1006,"Ng Hui Yin","012-1234567"
+1007,"Rajesh Kumar","018-6677002"
+1009,"Farah Izzati binti Omar","011-4455667"
+1008,"Wong Kar Kee","014-1122339"
+1002,"Muhammad Aiman bin Roslan","2026-11-15 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","2026-11-28 00:00:00","CONFIRMED"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",6888
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288
+1005,"Ng Hui Yin","Double",6888
+1008,"Tan Siew Ling","Triple",7038
+1004,"Chong Wei Lun","Twin",6888
+1000,"Lau Jing Ying","jingying"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",6,18
+1005,"Taiwan Leisure 6D","2026-12-20 00:00:00",2,20
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",3,21
+1000,"China Golden Route 7D","2027-02-10 00:00:00",1,23
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","CONFIRMED"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","CONFIRMED"
+1008,"Tan Siew Ling","013-5566778","2026-12-10 00:00:00","PENDING"
+Group scripts complete

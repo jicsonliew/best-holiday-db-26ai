@@ -1,0 +1,309 @@
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+BH26_GROUP_TEST / FREEPDB1
+
+M3-X01
+SELECT customer_id, customer_name, ic_number, phone_number
+FROM customer
+WHERE customer_name LIKE 'Lim%'
+ORDER BY customer_name;
+"CUSTOMER_ID","CUSTOMER_NAME","IC_NUMBER","PHONE_NUMBER"
+1000,"Lim Ah Chong","900101-14-5671","012-3344551"
+1002,"Lim Siew Ling","940707-14-5589","017-9988112"
+
+2 rows selected.
+
+M3-X02
+SELECT package_id, package_name, destination, hotel_name
+FROM tour_package
+WHERE UPPER(package_name) LIKE UPPER('%japan%')
+ORDER BY package_name;
+"PACKAGE_ID","PACKAGE_NAME","DESTINATION","HOTEL_NAME"
+1002,"Japan Sakura Highlights 8D","Japan","Shinagawa Prince Tokyo"
+
+1 row selected.
+
+M3-X03
+SELECT d.departure_id, p.package_name, d.departure_date, d.package_price, d.departure_status
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE TRUNC(d.departure_date) BETWEEN DATE '2027-01-01' AND DATE '2027-03-31'
+ORDER BY d.departure_date;
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE","DEPARTURE_STATUS"
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288,"OPEN"
+1000,"China Golden Route 7D","2027-02-10 00:00:00",3888,"OPEN"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",3688,"CONFIRMED"
+
+3 rows selected.
+
+M3-X04
+SELECT d.departure_id, p.package_name, p.destination, d.departure_date, d.package_price
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE d.departure_status = 'OPEN'
+  AND d.package_price <= 4500
+  AND (p.destination = 'China' OR p.destination = 'South Korea')
+ORDER BY d.package_price;
+"DEPARTURE_ID","PACKAGE_NAME","DESTINATION","DEPARTURE_DATE","PACKAGE_PRICE"
+1000,"China Golden Route 7D","China","2027-02-10 00:00:00",3888
+1002,"Korea Winter Discovery 6D","South Korea","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+M3-X05
+SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status = 'PENDING'
+  AND TRUNC(b.booking_date) BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+ORDER BY b.booking_date;
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","PENDING"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","PENDING"
+
+2 rows selected.
+
+M3-X06
+SELECT payment_id, booking_id, receipt_number, payment_date, payment_amount, payment_method, payment_status
+FROM payment
+WHERE (payment_status = 'PENDING' OR payment_status = 'FAILED')
+  AND payment_amount >= 500
+ORDER BY payment_date;
+"PAYMENT_ID","BOOKING_ID","RECEIPT_NUMBER","PAYMENT_DATE","PAYMENT_AMOUNT","PAYMENT_METHOD","PAYMENT_STATUS"
+1003,1002,"RCP-2026-0130","2026-11-16 00:00:00",500,"BANK_TRANSFER","PENDING"
+1008,1008,"RCP-2026-0161","2026-12-11 00:00:00",800,"BANK_TRANSFER","PENDING"
+
+2 rows selected.
+
+M3-X07
+SELECT customer_id, customer_name, phone_number, passport_number, passport_expiry_date
+FROM customer
+WHERE TRUNC(passport_expiry_date) BETWEEN DATE '2027-01-01' AND DATE '2027-12-31'
+ORDER BY passport_expiry_date;
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+1003,"Muhammad Aiman bin Roslan","019-2211344","D45678901","2027-06-08 00:00:00"
+1007,"Rajesh Kumar","018-6677002","H89012345","2027-08-12 00:00:00"
+
+2 rows selected.
+
+M3-X08
+SELECT customer_id, customer_name, phone_number
+FROM customer
+WHERE customer_id IN (SELECT b.customer_id
+                      FROM booking b
+                      WHERE b.departure_id IN (SELECT d.departure_id
+                                               FROM departure d
+                                               WHERE d.departure_status = 'CONFIRMED'))
+ORDER BY customer_id;
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1000,"Lim Ah Chong","012-3344551"
+1001,"Tan Siew Ling","013-5566778"
+1005,"Chong Wei Lun","011-3344556"
+1006,"Ng Hui Yin","012-7788990"
+1007,"Rajesh Kumar","018-6677002"
+1009,"Farah Izzati binti Omar","011-4455667"
+
+6 rows selected.
+
+M3-X09
+-- (booking_passenger.customer_id is NOT NULL, so NOT IN is safe here.)
+SELECT customer_id, customer_name, phone_number
+FROM customer
+WHERE customer_id NOT IN (SELECT bp.customer_id FROM booking_passenger bp)
+ORDER BY customer_id;
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER"
+1008,"Wong Kar Kee","014-1122339"
+
+1 row selected.
+
+M3-X10
+-- LIVE DEMO BACKUP (SQL 4). Answers: "Which bookings still need an invoice?"
+SELECT b.booking_id, c.customer_name, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status IN ('CONFIRMED', 'COMPLETED')
+  AND NOT EXISTS (SELECT 1 FROM invoice i WHERE i.booking_id = b.booking_id)
+ORDER BY b.booking_id;
+"BOOKING_ID","CUSTOMER_NAME","BOOKING_DATE","BOOKING_STATUS"
+1007,"Farah Izzati binti Omar","2026-12-01 00:00:00","CONFIRMED"
+
+1 row selected.
+
+M3-X11
+SELECT b.booking_id, c.customer_name, d.departure_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+INNER JOIN departure d ON d.departure_id = b.departure_id
+WHERE EXISTS (SELECT 1
+              FROM insurance i
+              WHERE i.booking_id = b.booking_id
+                AND i.insurance_verified = 'N')
+ORDER BY d.departure_date;
+"BOOKING_ID","CUSTOMER_NAME","DEPARTURE_DATE","BOOKING_STATUS"
+1005,"Ng Hui Yin","2027-04-01 00:00:00","CONFIRMED"
+
+1 row selected.
+
+M3-X12
+-- LIVE DEMO (SQL 4). Inner query = average price of all departures. Outer query = departures above it.
+SELECT d.departure_id, p.package_name, d.departure_date, d.package_price
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE d.package_price > (SELECT AVG(package_price) FROM departure)
+ORDER BY d.package_price DESC;
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE"
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",6888
+1002,"Korea Winter Discovery 6D","2027-01-12 00:00:00",4288
+
+2 rows selected.
+
+M3-X13
+SELECT bp.booking_id, c.customer_name, r.room_type_name, bp.price_at_booking
+FROM booking_passenger bp
+INNER JOIN customer c ON c.customer_id = bp.customer_id
+INNER JOIN room_type r ON r.room_type_id = bp.room_type_id
+WHERE bp.price_at_booking > (SELECT AVG(bp2.price_at_booking)
+                             FROM booking_passenger bp2
+                             WHERE bp2.room_type_id = bp.room_type_id)
+ORDER BY r.room_type_name, bp.booking_id;
+"BOOKING_ID","CUSTOMER_NAME","ROOM_TYPE_NAME","PRICE_AT_BOOKING"
+1005,"Ng Hui Yin","Double",6888
+1008,"Tan Siew Ling","Triple",7038
+1004,"Chong Wei Lun","Twin",6888
+
+3 rows selected.
+
+M3-X14
+SELECT staff_id, staff_name, username
+FROM staff
+WHERE staff_id IN (SELECT b.staff_id FROM booking b WHERE b.booking_status = 'CANCELLED')
+ORDER BY staff_id;
+"STAFF_ID","STAFF_NAME","USERNAME"
+1000,"Lau Jing Ying","jingying"
+
+1 row selected.
+
+M3-X15
+CREATE OR REPLACE VIEW vw_departure_seats AS
+SELECT d.departure_id, p.package_name, d.departure_date, d.departure_status,
+       d.maximum_capacity,
+       COUNT(bp.customer_id) AS seats_booked,
+       d.maximum_capacity - COUNT(bp.customer_id) AS seats_left
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+LEFT OUTER JOIN booking b ON b.departure_id = d.departure_id
+                         AND b.booking_status <> 'CANCELLED'
+LEFT OUTER JOIN booking_passenger bp ON bp.booking_id = b.booking_id
+GROUP BY d.departure_id, p.package_name, d.departure_date, d.departure_status, d.maximum_capacity;
+View created.
+
+M3-X16
+SELECT departure_id, package_name, departure_date, seats_booked, seats_left
+FROM vw_departure_seats
+WHERE seats_booked > 0
+ORDER BY seats_left;
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","SEATS_BOOKED","SEATS_LEFT"
+1001,"China Golden Route 7D","2027-03-17 00:00:00",6,18
+1005,"Taiwan Leisure 6D","2026-12-20 00:00:00",2,20
+1003,"Japan Sakura Highlights 8D","2027-04-01 00:00:00",3,21
+1000,"China Golden Route 7D","2027-02-10 00:00:00",1,23
+
+4 rows selected.
+
+M3-X17
+CREATE OR REPLACE VIEW vw_unpaid_bookings AS
+SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status <> 'CANCELLED'
+  AND NOT EXISTS (SELECT 1
+                  FROM payment p
+                  WHERE p.booking_id = b.booking_id
+                    AND p.payment_status = 'CONFIRMED');
+View created.
+
+M3-X18
+SELECT booking_id, customer_name, phone_number, booking_date, booking_status
+FROM vw_unpaid_bookings
+ORDER BY booking_date;
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+1002,"Muhammad Aiman bin Roslan","019-2211344","2026-11-15 00:00:00","PENDING"
+1006,"Rajesh Kumar","018-6677002","2026-11-28 00:00:00","PENDING"
+1008,"Tan Siew Ling","013-5566778","2026-12-10 00:00:00","PENDING"
+
+3 rows selected.
+
+M3-E01
+SELECT package_id, package_name, destination, hotel_name
+FROM tour_package
+WHERE UPPER(package_name) LIKE UPPER('%atlantis%')
+ORDER BY package_name;
+no rows selected
+
+M3-E02
+WITH departure AS (
+ SELECT 9001 departure_id, 1000 package_id, DATE '2027-01-01' departure_date, 1000 package_price, 'OPEN' departure_status FROM dual
+ UNION ALL SELECT 9002, 1000, DATE '2027-03-31' + 0.5, 1000, 'OPEN' FROM dual
+)
+SELECT d.departure_id, p.package_name, d.departure_date, d.package_price, d.departure_status
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE TRUNC(d.departure_date) BETWEEN DATE '2027-01-01' AND DATE '2027-03-31'
+ORDER BY d.departure_date;
+"DEPARTURE_ID","PACKAGE_NAME","DEPARTURE_DATE","PACKAGE_PRICE","DEPARTURE_STATUS"
+9001,"China Golden Route 7D","2027-01-01 00:00:00",1000,"OPEN"
+9002,"China Golden Route 7D","2027-03-31 12:00:00",1000,"OPEN"
+
+2 rows selected.
+
+M3-E03
+WITH booking AS (
+ SELECT 9001 booking_id, 1000 customer_id, DATE '2026-11-01' booking_date, 'PENDING' booking_status FROM dual
+ UNION ALL SELECT 9002, 1000, DATE '2026-11-30' + 0.5, 'PENDING' FROM dual
+)
+SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status = 'PENDING'
+  AND TRUNC(b.booking_date) BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+ORDER BY b.booking_date;
+"BOOKING_ID","CUSTOMER_NAME","PHONE_NUMBER","BOOKING_DATE","BOOKING_STATUS"
+9001,"Lim Ah Chong","012-3344551","2026-11-01 00:00:00","PENDING"
+9002,"Lim Ah Chong","012-3344551","2026-11-30 12:00:00","PENDING"
+
+2 rows selected.
+
+M3-E04
+WITH customer AS (
+ SELECT 9001 customer_id, 'Test A' customer_name, NULL phone_number, 'TEST1' passport_number, DATE '2027-01-01' passport_expiry_date FROM dual
+ UNION ALL SELECT 9002, 'Test B', NULL, 'TEST2', DATE '2027-12-31' + 0.5 FROM dual
+)
+SELECT customer_id, customer_name, phone_number, passport_number, passport_expiry_date
+FROM customer
+WHERE TRUNC(passport_expiry_date) BETWEEN DATE '2027-01-01' AND DATE '2027-12-31'
+ORDER BY passport_expiry_date;
+"CUSTOMER_ID","CUSTOMER_NAME","PHONE_NUMBER","PASSPORT_NUMBER","PASSPORT_EXPIRY_DATE"
+9001,"Test A",,"TEST1","2027-01-01 00:00:00"
+9002,"Test B",,"TEST2","2027-12-31 12:00:00"
+
+2 rows selected.
+
+M3-E05
+SELECT departure_id, seats_booked, seats_left
+FROM vw_departure_seats
+WHERE departure_id = 1002;
+"DEPARTURE_ID","SEATS_BOOKED","SEATS_LEFT"
+1002,0,22
+
+1 row selected.
+
+M3-E06
+SELECT table_name, column_name, nullable
+FROM user_tab_columns
+WHERE table_name = 'BOOKING_PASSENGER'
+  AND column_name = 'CUSTOMER_ID';
+"TABLE_NAME","COLUMN_NAME","NULLABLE"
+"BOOKING_PASSENGER","CUSTOMER_ID","N"
+
+1 row selected.

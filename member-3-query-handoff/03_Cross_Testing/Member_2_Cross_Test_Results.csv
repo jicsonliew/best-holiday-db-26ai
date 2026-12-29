@@ -1,0 +1,148 @@
+Test ID,Action,SQL,Expected,Actual on Oracle 26ai Free,Result,Screenshot
+M3-X01,Customer names starting with Lim,"SELECT customer_id, customer_name, ic_number, phone_number
+FROM customer
+WHERE customer_name LIKE 'Lim%'
+ORDER BY customer_name;","Customer IDs 1000, 1002, in name order",1000; 1002,Pass,Screenshots/M3-X01.png
+M3-X02,Case-insensitive Japan package search,"SELECT package_id, package_name, destination, hotel_name
+FROM tour_package
+WHERE UPPER(package_name) LIKE UPPER('%japan%')
+ORDER BY package_name;","Package 1002, Japan Sakura Highlights 8D",1002 / Japan Sakura Highlights 8D,Pass,Screenshots/M3-X02.png
+M3-X03,Departures in Jan–Mar 2027,"SELECT d.departure_id, p.package_name, d.departure_date, d.package_price, d.departure_status
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE TRUNC(d.departure_date) BETWEEN DATE '2027-01-01' AND DATE '2027-03-31'
+ORDER BY d.departure_date;","Departure IDs 1002, 1000, 1001 in travel-date order",1002; 1000; 1001,Pass,Screenshots/M3-X03.png
+M3-X04,"Open China or South Korea departures at RM 4,500 or less","SELECT d.departure_id, p.package_name, p.destination, d.departure_date, d.package_price
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE d.departure_status = 'OPEN'
+  AND d.package_price <= 4500
+  AND (p.destination = 'China' OR p.destination = 'South Korea')
+ORDER BY d.package_price;","1000 at RM 3,888, then 1002 at RM 4,288",1000 / 3888; 1002 / 4288,Pass,Screenshots/M3-X04.png
+M3-X05,November 2026 pending bookings,"SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status = 'PENDING'
+  AND TRUNC(b.booking_date) BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+ORDER BY b.booking_date;","1002 (15 Nov), 1006 (28 Nov)",1002; 1006,Pass,Screenshots/M3-X05.png
+M3-X06,Pending or failed payments of at least RM 500,"SELECT payment_id, booking_id, receipt_number, payment_date, payment_amount, payment_method, payment_status
+FROM payment
+WHERE (payment_status = 'PENDING' OR payment_status = 'FAILED')
+  AND payment_amount >= 500
+ORDER BY payment_date;","Payment 1003 at RM 500 and 1008 at RM 800, both pending",1003 / 500 / PENDING; 1008 / 800 / PENDING,Pass,Screenshots/M3-X06.png
+M3-X07,Passports expiring in 2027,"SELECT customer_id, customer_name, phone_number, passport_number, passport_expiry_date
+FROM customer
+WHERE TRUNC(passport_expiry_date) BETWEEN DATE '2027-01-01' AND DATE '2027-12-31'
+ORDER BY passport_expiry_date;","1003 (8 Jun), then 1007 (12 Aug)",1003; 1007,Pass,Screenshots/M3-X07.png
+M3-X08,Lead customers on confirmed departures,"SELECT customer_id, customer_name, phone_number
+FROM customer
+WHERE customer_id IN (SELECT b.customer_id
+                      FROM booking b
+                      WHERE b.departure_id IN (SELECT d.departure_id
+                                               FROM departure d
+                                               WHERE d.departure_status = 'CONFIRMED'))
+ORDER BY customer_id;","Customers 1000, 1001, 1005, 1006, 1007, 1009 from departures 1001 and 1003",1000; 1001; 1005; 1006; 1007; 1009,Pass,Screenshots/M3-X08.png
+M3-X09,Customers absent from the passenger list,"-- (booking_passenger.customer_id is NOT NULL, so NOT IN is safe here.)
+SELECT customer_id, customer_name, phone_number
+FROM customer
+WHERE customer_id NOT IN (SELECT bp.customer_id FROM booking_passenger bp)
+ORDER BY customer_id;",Customer 1008 only,1008,Pass,Screenshots/M3-X09.png
+M3-X10,Confirmed or completed bookings without an invoice,"-- LIVE DEMO BACKUP (SQL 4). Answers: ""Which bookings still need an invoice?""
+SELECT b.booking_id, c.customer_name, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status IN ('CONFIRMED', 'COMPLETED')
+  AND NOT EXISTS (SELECT 1 FROM invoice i WHERE i.booking_id = b.booking_id)
+ORDER BY b.booking_id;",Booking 1007 only,1007,Pass,Screenshots/M3-X10.png
+M3-X11,Bookings with unverified insurance,"SELECT b.booking_id, c.customer_name, d.departure_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+INNER JOIN departure d ON d.departure_id = b.departure_id
+WHERE EXISTS (SELECT 1
+              FROM insurance i
+              WHERE i.booking_id = b.booking_id
+                AND i.insurance_verified = 'N')
+ORDER BY d.departure_date;",Booking 1005 only,1005,Pass,Screenshots/M3-X11.png
+M3-X12,"Departure prices above the seed average of RM 3,971.33","-- LIVE DEMO (SQL 4). Inner query = average price of all departures. Outer query = departures above it.
+SELECT d.departure_id, p.package_name, d.departure_date, d.package_price
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE d.package_price > (SELECT AVG(package_price) FROM departure)
+ORDER BY d.package_price DESC;","1003 at RM 6,888, then 1002 at RM 4,288",1003 / 6888; 1002 / 4288,Pass,Screenshots/M3-X12.png
+M3-X13,Passenger prices above their own room-type average,"SELECT bp.booking_id, c.customer_name, r.room_type_name, bp.price_at_booking
+FROM booking_passenger bp
+INNER JOIN customer c ON c.customer_id = bp.customer_id
+INNER JOIN room_type r ON r.room_type_id = bp.room_type_id
+WHERE bp.price_at_booking > (SELECT AVG(bp2.price_at_booking)
+                             FROM booking_passenger bp2
+                             WHERE bp2.room_type_id = bp.room_type_id)
+ORDER BY r.room_type_name, bp.booking_id;","Double 1005 at RM 6,888, Triple 1008 at RM 7,038, Twin 1004 at RM 6,888",1005 / Double / 6888; 1008 / Triple / 7038; 1004 / Twin / 6888,Pass,Screenshots/M3-X13.png
+M3-X14,Staff who handled a cancelled booking,"SELECT staff_id, staff_name, username
+FROM staff
+WHERE staff_id IN (SELECT b.staff_id FROM booking b WHERE b.booking_status = 'CANCELLED')
+ORDER BY staff_id;","Staff 1000, handler of cancelled booking 1003",1000,Pass,Screenshots/M3-X14.png
+M3-X15,Seat availability view creation,"CREATE OR REPLACE VIEW vw_departure_seats AS
+SELECT d.departure_id, p.package_name, d.departure_date, d.departure_status,
+       d.maximum_capacity,
+       COUNT(bp.customer_id) AS seats_booked,
+       d.maximum_capacity - COUNT(bp.customer_id) AS seats_left
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+LEFT OUTER JOIN booking b ON b.departure_id = d.departure_id
+                         AND b.booking_status <> 'CANCELLED'
+LEFT OUTER JOIN booking_passenger bp ON bp.booking_id = b.booking_id
+GROUP BY d.departure_id, p.package_name, d.departure_date, d.departure_status, d.maximum_capacity;",VW_DEPARTURE_SEATS creates successfully,View created.,Pass,Screenshots/M3-X15.png
+M3-X16,"Active seat counts and remaining seats, ordered by seats left","SELECT departure_id, package_name, departure_date, seats_booked, seats_left
+FROM vw_departure_seats
+WHERE seats_booked > 0
+ORDER BY seats_left;","Departure IDs and booked/left counts: 1001 (6/18), 1005 (2/20), 1003 (3/21), 1000 (1/23)",1001 / 6 / 18; 1005 / 2 / 20; 1003 / 3 / 21; 1000 / 1 / 23,Pass,Screenshots/M3-X16.png
+M3-X17,Unpaid bookings view creation,"CREATE OR REPLACE VIEW vw_unpaid_bookings AS
+SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status <> 'CANCELLED'
+  AND NOT EXISTS (SELECT 1
+                  FROM payment p
+                  WHERE p.booking_id = b.booking_id
+                    AND p.payment_status = 'CONFIRMED');",VW_UNPAID_BOOKINGS creates successfully,View created.,Pass,Screenshots/M3-X17.png
+M3-X18,Non-cancelled bookings without confirmed payments,"SELECT booking_id, customer_name, phone_number, booking_date, booking_status
+FROM vw_unpaid_bookings
+ORDER BY booking_date;","Bookings 1002, 1006, 1008, oldest first",1002; 1006; 1008,Pass,Screenshots/M3-X18.png
+M3-E01,Package keyword with no matches,"SELECT package_id, package_name, destination, hotel_name
+FROM tour_package
+WHERE UPPER(package_name) LIKE UPPER('%atlantis%')
+ORDER BY package_name;",Zero matches for Atlantis,0 rows,Pass,Screenshots/M3-E01.png
+M3-E02,Departure at noon on 31 Mar 2027,"WITH departure AS (
+ SELECT 9001 departure_id, 1000 package_id, DATE '2027-01-01' departure_date, 1000 package_price, 'OPEN' departure_status FROM dual
+ UNION ALL SELECT 9002, 1000, DATE '2027-03-31' + 0.5, 1000, 'OPEN' FROM dual
+)
+SELECT d.departure_id, p.package_name, d.departure_date, d.package_price, d.departure_status
+FROM departure d
+INNER JOIN tour_package p ON p.package_id = d.package_id
+WHERE TRUNC(d.departure_date) BETWEEN DATE '2027-01-01' AND DATE '2027-03-31'
+ORDER BY d.departure_date;",Both 9001 (1 Jan 00:00) and 9002 (31 Mar 12:00),9001; 9002,Pass,Screenshots/M3-E02.png
+M3-E03,Pending booking at noon on 30 Nov 2026,"WITH booking AS (
+ SELECT 9001 booking_id, 1000 customer_id, DATE '2026-11-01' booking_date, 'PENDING' booking_status FROM dual
+ UNION ALL SELECT 9002, 1000, DATE '2026-11-30' + 0.5, 'PENDING' FROM dual
+)
+SELECT b.booking_id, c.customer_name, c.phone_number, b.booking_date, b.booking_status
+FROM booking b
+INNER JOIN customer c ON c.customer_id = b.customer_id
+WHERE b.booking_status = 'PENDING'
+  AND TRUNC(b.booking_date) BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+ORDER BY b.booking_date;",Both 9001 (1 Nov 00:00) and 9002 (30 Nov 12:00),9001; 9002,Pass,Screenshots/M3-E03.png
+M3-E04,Passport expiry at noon on 31 Dec 2027,"WITH customer AS (
+ SELECT 9001 customer_id, 'Test A' customer_name, NULL phone_number, 'TEST1' passport_number, DATE '2027-01-01' passport_expiry_date FROM dual
+ UNION ALL SELECT 9002, 'Test B', NULL, 'TEST2', DATE '2027-12-31' + 0.5 FROM dual
+)
+SELECT customer_id, customer_name, phone_number, passport_number, passport_expiry_date
+FROM customer
+WHERE TRUNC(passport_expiry_date) BETWEEN DATE '2027-01-01' AND DATE '2027-12-31'
+ORDER BY passport_expiry_date;",Both 9001 (1 Jan 00:00) and 9002 (31 Dec 12:00),9001; 9002,Pass,Screenshots/M3-E04.png
+M3-E05,Departure with only a cancelled booking,"SELECT departure_id, seats_booked, seats_left
+FROM vw_departure_seats
+WHERE departure_id = 1002;",1002 remains visible with 0 booked and 22 left,1002 / 0 / 22,Pass,Screenshots/M3-E05.png
+M3-E06,NULL risk in the M2-N02 NOT IN subquery,"SELECT table_name, column_name, nullable
+FROM user_tab_columns
+WHERE table_name = 'BOOKING_PASSENGER'
+  AND column_name = 'CUSTOMER_ID';",BOOKING_PASSENGER.CUSTOMER_ID is mandatory,N,Pass,Screenshots/M3-E06.png

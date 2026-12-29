@@ -1,0 +1,688 @@
+01_build.sql
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+V001 Create the 20 refined ERD tables
+
+Table created.
+
+
+Comment created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+V002 Add the 22 approved foreign keys with ALTER TABLE
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+V003 Protect issued invoice totals and append-only audit rows
+
+Trigger created.
+
+
+Trigger created.
+
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK build applied 3 migrations.
+
+02_seed.sql
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+BH26_APP_CHECK fictional fixtures committed.
+
+05_install_phase2.sql
+
+PL/SQL procedure successfully completed.
+
+V004 Create the Phase 2 operations package
+
+Package created.
+
+
+Package body created.
+
+V005 Create Phase 2 report views
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+No errors.
+No errors.
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK Phase 2 operations and report views installed.
+
+10_install_phase3.sql
+
+PL/SQL procedure successfully completed.
+
+V006 Create the narrow projections used by the staff app
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+V007 Add staff maintenance operations and focused staff views
+
+Package created.
+
+
+Package body created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+BH26_APP_CHECK Phase 3 read views installed.
+
+phase3_runtime_grants.sql
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+verify_phase3_permissions.sql
+PASS DB ACCESS: runtime can read the staff and departure views; CREATE SESSION
+is its only system privilege.
+PASS DB ACCESS: runtime can read the granted tour and audit projections.
+PASS DB ACCESS: direct read on AUDIT_LOG denied (-942).
+PASS DB ACCESS: direct read on INSURANCE_FAMILY_MEMBER denied (-942).
+PASS DB ACCESS: direct read on STAFF denied (-942).
+PASS DB ACCESS: direct read on BOOKING denied (-942).
+PASS DB ACCESS: direct write on BOOKING denied (-942).
+
+PL/SQL procedure successfully completed.
+
+
+verify_phase3_fixture.sql
+
+PL/SQL procedure successfully completed.
+
+PHASE3_FIXTURE_ID=1000
+
+PL/SQL procedure successfully completed.
+
+
+browser
+Browser: Chromium 159.0.8154.113
+PASS B01: wrong password refused.
+PASS B02: Sales signed in and registered and searched an individual customer.
+PASS B13: Oracle rejected the duplicate passenger and the booking form retained its entries.
+PASS B03: Booking #1001, two passengers, confirmed MYR 300 deposit, MYR 1700 due.
+PASS B14: Replayed booking and deposit submissions returned the original booking without another write.
+PASS B04: Oracle refused the overpayment and the browser displayed its message.
+PASS B05: Oracle refused the third passenger on the two-seat departure.
+PASS B06: Sales received HTTP 403 when attempting manager price change with a spoofed staff ID.
+PASS B15: Booking search returns the Oracle booking by reference.
+ORACLE_FIXTURE booking=1001 departure=1000 customer=1000 receipt=P3-DEP-1000
+
+verify_phase3_browser_booking.sql
+
+PL/SQL procedure successfully completed.
+
+PASS DB B03: booking 1001 has two committed passengers, a MYR 300 deposit and
+MYR 1700 outstanding.
+PASS DB B03: Sales actor 1 owns the booking, passenger and payment audit events.
+PASS DB B04–B06: one payment, one booking, two seats, original price, no
+unauthorized price audit.
+
+PL/SQL procedure successfully completed.
+
+
+finance-browser
+PASS B07: Manager approved the MYR 500 monthly plan and confirmed the group with a leader.
+PASS B08: Operations linked and verified insurance for the exact two passengers and added a covered relative to one policy.
+PASS B09: Accounts issued the invoice and viewed both flight lines and the deposit receipt.
+PASS B10: Later instalment and pending balance resolved, MYR 900 paid and MYR 1100 due.
+PASS B11: Oracle assessed MYR 180 charge and MYR 720 refundable.
+PASS B16: Receipt search returns the confirmed Oracle payment once.
+PASS B12: Browser displayed the rejected excess refund, actual MYR 700 disbursement, and all three policy decisions.
+
+verify_phase3_browser_finance.sql
+
+PL/SQL procedure successfully completed.
+
+PASS DB B07: staff actor 4 approved the MYR 500 plan.
+PASS DB B07: departure confirmed with staff actor 2 assigned as leader.
+PASS DB B08: both passenger pairs have verified policies and Operations audit.
+PASS DB B09: one issued invoice preserves MYR 2000.
+PASS DB B10: confirmed deposit, instalment and balance total MYR 900.
+PASS DB B11/B12: assessed MYR 180, refundable MYR 720, actual MYR 700, remaining
+MYR 20.
+PASS DB B12: excessive refund produced no extra disbursement row.
+PASS DB B12: Accounts actor 3 owns the two refund field audit events.
+PASS DB B11: cancellation released both seats.
+PASS DB Approved 20-table schema remains in place.
+PASS DB Approved 22 relationship constraints remain in place.
+
+PL/SQL procedure successfully completed.
+
+
+maintenance-browser
+PASS B17: Sales found customer history and updated contact details. Manager audit access was denied.
+PASS B18: Package, itinerary, departure, capacity and flight maintenance committed; invalid flight arrival retained form entries.
+PASS B19: Manager price reflected in review; agent booking saved; pre-payment passenger removal released a seat.
+PASS B20: Manager updated and restored staff details and retrieved actor-attributed flight audit.
+PASS B21: 1280 × 800 desk and 390 × 844 booking fit without page-level horizontal overflow; keyboard review opens.
+ORACLE_MAINTENANCE package=1001 departure=1001 customer=1000 booking=1003
+
+verify_phase3_maintenance.sql
+
+PL/SQL procedure successfully completed.
+
+PASS O13 Customer contact and attributed Sales update (1)
+PASS O14 Package itinerary saved (1)
+PASS O15 Schedule capacity, manager price and released seat (1)
+PASS O16 Flight offsets and Operations audit (1)
+PASS O17 Rejected flight left no extra row (1)
+PASS O18 Agent booking retains the correct remaining passenger (1)
+PASS O19 Passenger removal audit (1)
+PASS O20 Family member attached to the exact passenger insurance with actor
+audit (1)
+PASS O21 Staff directory edits attributed to Management
+
+PL/SQL procedure successfully completed.
+
+
+verify_phase3_fixture.sql
+
+PL/SQL procedure successfully completed.
+
+PHASE3_FIXTURE_ID=1002
+
+PL/SQL procedure successfully completed.
+
+
+verify_phase3_fixture.sql
+
+PL/SQL procedure successfully completed.
+
+PHASE3_FIXTURE_ID=1003
+
+PL/SQL procedure successfully completed.
+
+
+acceptance-browser
+Chromium 159.0.8154.113 | retest
+PASS A01 Sales #1004: two named travellers, Twin and Single, MYR 300 paid / 1,800 due; deposit only.
+PASS A02 Accounts #1004: issued the MYR 2,100 invoice with the deposit receipt.
+PASS A03 Operations #1004: same invoice and receipts; group confirmed and both policies verified.
+PASS A04 Manager #1004: approved MYR 500 in two instalments; no approval control after approval.
+PASS A05 Accounts #1004: pending receipt excluded until confirmed; MYR 900 paid and 1,200 due.
+PASS A06 Sales mobile: three receipts and balances are readable without horizontal table scrolling.
+PASS A07 Separate refund #1005: MYR 100 charge, 400 refundable, 390 disbursed; rejected 401 and released the seat.
+
+verify_phase31_acceptance.sql
+
+PL/SQL procedure successfully completed.
+
+PASS A01-A05 same Sales booking, two travellers, invoice MYR 2100, paid 900, due
+1200 (1)
+PASS A01 exact passenger and room price snapshots (2)
+PASS A02 Accounts invoice and attributed audit (1)
+PASS A03 Operations confirmed group and finished insurance clearance (1)
+PASS A03 both exact passenger policy pairs verified and audited (2)
+PASS A04 Manager plan and attributed audit (1)
+PASS A05 three receipts in the handoff booking (3)
+PASS A05 deposit, instalment and reconciled balance actors correct (3)
+PASS A07 handoff booking stayed active (0)
+PASS A07 separate Accounts cancellation, one disbursement, audit and seat
+release (1)
+
+PL/SQL procedure successfully completed.

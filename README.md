@@ -4,6 +4,8 @@ This repository combines the four coursework handoffs from upstream commit `1b16
 
 ## Group submission
 
+[APEX SQL Workshop scripts and instructions](apex/README.md) are available for a separate schema. The original SQL*Plus scripts remain the local demonstration entry point.
+
 | Member | Deliverables | Cross-tests on the original seed |
 |---|---|---|
 | 1 · Phong Xiao Wei | [113 inserts, updates, deletes and rollback](member-1-dml-handoff/01_Scripts/) | [Member 4 DDL · 5/5](member-1-dml-handoff/03_Cross_Testing/Member_4_Cross_Test_Results.md) |

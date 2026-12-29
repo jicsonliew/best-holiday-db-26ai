@@ -16,7 +16,7 @@ The member numbers below identify the assignment sections. The group development
 | 10.4 · Searches | [25 cases](../member-3-query-handoff/03_Cross_Testing/Member_2_Cross_Test_Results.md) |
 | Appendix B | [Complete SQL](Appendix-B.sql) for a fresh disposable BH26_GROUP_TEST owner in FREEPDB1. This includes destructive DDL. |
 
-The [query notes](Query-results.md) pair each query with its business purpose, SQL and result. The [receipt reconciliation](Receipt-check.md) independently adds each confirmed payment once. Every cross-test folder contains the exact SQL, expected and actual results, verdicts and evidence links in its CSV. PNGs are rendered SQL*Plus transcripts. For direct SQL Developer screenshots, open the specified table or query on the matching dataset.
+The [query notes](Query-results.md) pair each query with its business purpose, SQL and result. The [receipt reconciliation](Receipt-check.md) independently adds each confirmed payment once. Every cross-test folder contains the exact SQL, expected and actual results, verdicts and evidence links in its CSV. PNGs are rendered SQL*Plus transcripts. The images use the SQL*Plus results, with labels added for readability. For live demonstrations, use the matching dataset described below.
 
 ## Development findings for section 11
 
@@ -30,12 +30,12 @@ The [query notes](Query-results.md) pair each query with its business purpose, S
 
 **Integration.** The initial SQL*Plus run encountered ORA-03405 when a table label followed the terminating semicolon. Moving the label above the statement resolved the error. The full run committed 113 rows, added one audit record, removed two audit rows and restored the temporary deletions. The resulting 112 rows are available in the local coursework account.
 
-## Live SQL Developer demonstration
+## Live SQL*Plus demonstration
 
-Use [Demo.sql](Demo.sql) one selection at a time. In Best Holiday Local, expand Tables and show BOOKING, BOOKING_PASSENGER and INSURANCE. The local account holds the final 112-row dataset. Use its read-only queries for the live presentation.
+Use [Demo.sql](Demo.sql) one statement at a time in SQL*Plus. The local BH26_COURSEWORK account holds the final 112-row dataset. For the table walkthrough, run DESCRIBE BOOKING, DESCRIBE BOOKING_PASSENGER and DESCRIBE INSURANCE. Use only the two read-only queries in that account.
 
 1. **M4-C10** — Show the CREATE TABLE text and the existing BOOKING columns and constraints. The table already exists.
-2. **U-02** — Show the update in the worksheet. To demonstrate it live, use a separate disposable schema with only scripts 01 and 03 loaded, then show the change from MYR 2,388 to MYR 2,588. The coursework copy already has the latter price.
+2. **U-02** — Show the update in SQL*Plus. To demonstrate it live, use a separate disposable schema with only scripts 01 and 03 loaded, then show the change from MYR 2,388 to MYR 2,588. The coursework copy already has the latter price.
 3. **M3-A02** — Select and run the report. The highest gross receipts are MYR 5,688 for China.
 4. **M2-N05** — Run the nested query. The final mean is MYR 4,004.67. Japan at MYR 6,888 and South Korea at MYR 4,288 are above it.
 

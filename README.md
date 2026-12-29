@@ -4,6 +4,8 @@ This repository combines the four coursework handoffs from upstream commit `1b16
 
 ## Group submission
 
+Use SQL*Plus for the coursework run, evidence and live demonstration. The [verification transcript](tests/coursework/oracle-results.txt) records the database output. The 152 PNGs render the captured SQL*Plus results with labels for the report.
+
 [Development evidence and report section guide](coursework/README.md) · [Full SQL appendix](coursework/Appendix-B.sql) · [Four-statement demo](coursework/Demo.sql)
 
 The four assignment roles were covered centrally. The 60 cross-tests passed in a disposable schema on Oracle 26ai Free. The original date failures and corrected results are recorded in [Date retests](coursework/Date-retests.md).

@@ -2,7 +2,7 @@
 
 Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free · BH26_GROUP_TEST / FREEPDB1 · 25/25 passed.
 
-The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. Screenshots render the captured SQL and output.
+The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. The [CSV](Member_2_Cross_Test_Results.csv) includes the SQL for each case. Screenshots render the captured SQL and output.
 
 The three date tests include midnight on the opening day and noon on the closing day. The revised filters include both.
 

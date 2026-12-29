@@ -55,12 +55,16 @@ def run(script,password):
     assert '26ai Free' in result['VERSION']
     return result
 
+alter_probe = """select count(*) as column_count, max(char_length) as max_chars
+from user_tab_columns
+where table_name='CUSTOMER' and column_name='DEMO_CONTACT_NOTE';"""
+
 def build():
     script=mark('EMPTY','select count(*) from user_objects;')+ddl+mark('CREATE',schema)
     for name in tables:
         script+=mark('DESC-'+name,'set linesize 98\ndescribe '+name+'\nset linesize 240')
-    col="select count(*),max(char_length) from user_tab_columns where table_name='CUSTOMER' and column_name='DEMO_CONTACT_NOTE';"
-    for i,line in enumerate(teardown.splitlines()):
+    col=alter_probe
+    for line in teardown.splitlines():
         script+=line+'\n'
         if line.startswith('ALTER TABLE'):
             script+=mark('ALTER'+line.split()[3],col)
@@ -114,7 +118,7 @@ def main():
     assert r['04'].count('ORA-02292')==1
     assert sum(int(line.split()[-1]) for line in r['FINAL_COUNTS'].splitlines())==112
     print('Schema, seed, 38 query checks and integration passed')
-    report.publish(members,r,lookup,actions,tables)
+    report.publish(members,r,lookup,actions,tables,schema,col_sql=alter_probe,teardown=teardown)
 
 if __name__=='__main__':
     main()

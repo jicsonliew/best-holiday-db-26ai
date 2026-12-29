@@ -6,7 +6,7 @@ from pathlib import Path
 import dml
 import expected
 
-def publish(members, r, lookup, actions, tables):
+def publish(members, r, lookup, actions, tables, schema, col_sql, teardown):
     root=members[1].parent
     directory=Path(__file__).resolve().parent
     version=r['VERSION'].splitlines()[0]
@@ -66,7 +66,7 @@ def publish(members, r, lookup, actions, tables):
             writer.writerow(['Test ID','Action','SQL','Expected','Actual on Oracle 26ai Free','Result','Screenshot'])
             writer.writerows(rows)
         text=f'# Member {n} testing Member {[0,4,3,2,1][n]}\n\n{version} · BH26_GROUP_TEST / FREEPDB1 · {len(rows)}/{len(rows)} passed.\n\n'
-        text+='The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. Screenshots render the captured SQL and output.\n\n'
+        text+=f'The checks use the clean 113-row seed. The [SQL*Plus results](Oracle_Results.txt) include all returned columns. The [CSV]({file.with_suffix(".csv").name}) includes the SQL for each case. Screenshots render the captured SQL and output.\n\n'
         if n==3: text+='The three date tests include midnight on the opening day and noon on the closing day. The revised filters include both.\n\n'
         if n==4: text+='The foreign-key rejection is intentional. The eight child-first deletes remove 15 rows temporarily. The rollback restores them while retaining the earlier committed changes.\n\n'
         text+='| Test | Action | Expected | Actual | Result |\n|---|---|---|---|---|\n'
@@ -96,9 +96,18 @@ def publish(members, r, lookup, actions, tables):
         for key,(owner,label,sql_id,goal,statement) in lookup.items():
             if owner==5-n and '-E' not in key and key!='T-A02-NULL':
                 shot(members[n],sql_id,statement+'\n\n'+r[key])
-    for key in ['ALTERADD','ALTERMODIFY','ALTERDROP','CREATE','REBUILT','DROPPED']:
-        n=4
-        shot(members[4],key,key+'\n\n'+r[key])
+    n=4
+    for statement in teardown.splitlines():
+        if statement.startswith('ALTER TABLE'):
+            key='ALTER'+statement.split()[3]
+            values=r[key].split()
+            result='Column count: '+values[0]+'    Maximum characters: '+(values[1] if len(values)>1 else 'NULL')
+            shot(members[4],key,statement+'\n\n'+col_sql+'\n\n'+result)
+    for key in ['CREATE','REBUILT']:
+        labels=['Tables','Columns','Primary keys','Unique constraints','Foreign keys','Disabled or unvalidated constraints']
+        output='\n'.join(f'{label}: {value}' for label,value in zip(labels,r[key].split()))
+        shot(members[4],key,key+' · catalog verification\n\n'+schema+'\n\n'+output)
+    shot(members[4],'DROPPED','After the 20 child-first DROP statements\n\nselect count(*) from user_tables;\n\nRemaining tables: '+r['DROPPED'])
     (directory/'oracle-results.txt').write_text('\n\n'.join('['+k+']\n'+v.expandtabs() for k,v in r.items())+'\n')
     (directory/'screens.json').write_text(json.dumps(views,ensure_ascii=False,indent=2)+'\n')
     print(f'{sum(map(len,records.values()))} cross-tests passed. {len(views)} evidence images queued.')

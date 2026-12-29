@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "../..");
 async function render() {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1240, height: 850 } });
+    const page = await browser.newPage({ viewport: { width: 1620, height: 2000 } });
     await page.setContent(`<meta charset="utf-8"><style>
       body {margin: 0; background: #101d2f; color: #edf5ff; font: 17px/1.48 Menlo,monospace}
       main {width: max-content; min-width: 1000px; padding: 25px 33px}
@@ -21,8 +21,10 @@ async function render() {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       await page.locator("pre").evaluate((pre, text) => { pre.textContent = text; }, output);
       const viewport = await page.locator("main").boundingBox();
-      await page.setViewportSize({ width: Math.ceil(viewport.width), height: Math.ceil(viewport.height) });
-      await page.screenshot({ path: dest, fullPage: true });
+      // Keep the viewport stable between cases so Chrome cannot reuse a stale frame after resizing.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const clip = { x: 0, y: 0, width: Math.ceil(viewport.width), height: Math.ceil(viewport.height) };
+      await page.screenshot({ path: dest, clip, captureBeyondViewport: true });
     }
     console.log(Object.keys(screens).length, "images rendered");
   } finally {

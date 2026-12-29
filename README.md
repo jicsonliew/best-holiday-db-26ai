@@ -4,13 +4,19 @@ This repository combines the four coursework handoffs from upstream commit `1b16
 
 ## Group submission
 
-Use SQL*Plus for the coursework run, evidence and live demonstration. The [verification transcript](tests/coursework/oracle-results.txt) records the database output. The 152 PNGs render the captured SQL*Plus results with labels for the report.
+The original coursework run and evidence use SQL*Plus. For the group video, follow the SQL Developer guide below. The [verification transcript](tests/coursework/oracle-results.txt) records the database output. The 152 PNGs render the captured SQL*Plus results with labels for the report.
 
-[Development evidence and report section guide](coursework/README.md) · [Full SQL appendix](coursework/Appendix-B.sql) · [Four-statement demo](coursework/Demo.sql)
+[Development evidence and report section guide](coursework/README.md) · [Full SQL appendix](coursework/Appendix-B.sql) · [Original SQL*Plus demo](coursework/Demo.sql)
 
 The four assignment roles were covered centrally. The 60 cross-tests passed in a disposable schema on Oracle 26ai Free. The original date failures and corrected results are recorded in [Date retests](coursework/Date-retests.md).
 
-[APEX SQL Workshop scripts and instructions](apex/README.md) are available for a separate schema. The original SQL*Plus scripts remain the local demonstration entry point.
+[APEX SQL Workshop scripts and instructions](apex/README.md) are available for a separate schema. The staff app uses its own schema.
+
+## SQL Developer video and expanded dataset
+
+[Setup and recording guide](coursework/sql-developer/README.md) · [Four video statements](coursework/sql-developer/Video.sql) · [Table counts and results](coursework/sql-developer/Dataset-summary.md) · [48 read-only queries](coursework/sql-developer/SQL-Developer-Worksheet.sql)
+
+The optional demo adds 356 fictional rows to the 112-row post-DML copy. It brings the total to **468 rows, 39 bookings and 73 passenger records**. The 60 cross-tests use the original 113-row seed. Use the separate video schema to rehearse without changing the coursework copy.
 
 | Member | Deliverables | Cross-tests on the original seed |
 |---|---|---|

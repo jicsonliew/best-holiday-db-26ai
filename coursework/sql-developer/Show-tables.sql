@@ -1,0 +1,53 @@
+SELECT table_name, COUNT(*) AS columns_per_table
+FROM user_tab_columns
+WHERE table_name IN ('TOUR_PACKAGE', 'DEPARTMENT', 'STAFF_ROLE', 'STAFF', 'DEPARTURE', 'FLIGHT', 'CUSTOMER', 'AGENT', 'ROOM_TYPE', 'BOOKING', 'BOOKING_PASSENGER', 'INSURANCE', 'INSURANCE_FAMILY_MEMBER', 'PAYMENT', 'INSTALMENT_PLAN', 'INVOICE', 'CANCELLATION_POLICY', 'CANCELLATION', 'REFUND', 'AUDIT_LOG')
+GROUP BY table_name ORDER BY table_name;
+
+SELECT constraint_type, COUNT(*) AS total
+FROM user_constraints
+WHERE table_name IN ('TOUR_PACKAGE', 'DEPARTMENT', 'STAFF_ROLE', 'STAFF', 'DEPARTURE', 'FLIGHT', 'CUSTOMER', 'AGENT', 'ROOM_TYPE', 'BOOKING', 'BOOKING_PASSENGER', 'INSURANCE', 'INSURANCE_FAMILY_MEMBER', 'PAYMENT', 'INSTALMENT_PLAN', 'INVOICE', 'CANCELLATION_POLICY', 'CANCELLATION', 'REFUND', 'AUDIT_LOG')
+AND constraint_type IN ('P','R','U') AND status='ENABLED' AND validated='VALIDATED'
+GROUP BY constraint_type ORDER BY constraint_type;
+
+SELECT SUM(n) AS total_rows FROM (
+SELECT COUNT(*) n FROM tour_package
+UNION ALL
+SELECT COUNT(*) n FROM department
+UNION ALL
+SELECT COUNT(*) n FROM staff_role
+UNION ALL
+SELECT COUNT(*) n FROM staff
+UNION ALL
+SELECT COUNT(*) n FROM departure
+UNION ALL
+SELECT COUNT(*) n FROM flight
+UNION ALL
+SELECT COUNT(*) n FROM customer
+UNION ALL
+SELECT COUNT(*) n FROM agent
+UNION ALL
+SELECT COUNT(*) n FROM room_type
+UNION ALL
+SELECT COUNT(*) n FROM booking
+UNION ALL
+SELECT COUNT(*) n FROM booking_passenger
+UNION ALL
+SELECT COUNT(*) n FROM insurance
+UNION ALL
+SELECT COUNT(*) n FROM insurance_family_member
+UNION ALL
+SELECT COUNT(*) n FROM payment
+UNION ALL
+SELECT COUNT(*) n FROM instalment_plan
+UNION ALL
+SELECT COUNT(*) n FROM invoice
+UNION ALL
+SELECT COUNT(*) n FROM cancellation_policy
+UNION ALL
+SELECT COUNT(*) n FROM cancellation
+UNION ALL
+SELECT COUNT(*) n FROM refund
+UNION ALL
+SELECT COUNT(*) n FROM audit_log
+);
+SELECT booking_id, customer_id, departure_id, booking_status FROM booking ORDER BY booking_id;

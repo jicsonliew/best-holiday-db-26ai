@@ -7,6 +7,10 @@
 .npmrc
 *password*.txt
 *credentials*.json
+*Connection*.json
+*connection*.json
+Best-Holiday-Thin.json
+SQL-Developer-results.txt
 *.pem
 *.key
 *.p12

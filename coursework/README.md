@@ -28,15 +28,15 @@ The [query notes](Query-results.md) pair each query with its business purpose, S
 
 **Reports.** Joining payment and passenger details directly could repeat a receipt for every traveller. The sales report joins packages, departures, bookings and payments, so each confirmed receipt contributes once. The 10 confirmed payments sum to MYR 15,064. An inline NULL fixture also confirmed that COUNT of an amount excludes missing values and SUM ignores them.
 
-**Integration.** The initial SQL*Plus run encountered ORA-03405 when a table label followed the terminating semicolon. Moving the label above the statement resolved the error. The full run committed 113 rows, added one audit record, removed two audit rows and restored the temporary deletions. The resulting 112 rows are available in the local coursework account.
+**Integration.** The initial SQL*Plus run encountered ORA-03405 when a table label followed the terminating semicolon. Moving the label above the statement resolved the error. The full run committed 113 rows, added one audit record, removed two audit rows and restored the temporary deletions. This 112-row result is the starting point for the optional [468-row video dataset](sql-developer/README.md).
 
-## Live SQL*Plus demonstration
+## Original SQL*Plus demonstration on the 113-row seed
 
-Use [Demo.sql](Demo.sql) one statement at a time in SQL*Plus. The local BH26_COURSEWORK account holds the final 112-row dataset. For the table walkthrough, run DESCRIBE BOOKING, DESCRIBE BOOKING_PASSENGER and DESCRIBE INSURANCE. Use only the two read-only queries in that account.
+Use [Demo.sql](Demo.sql) one statement at a time in SQL*Plus. For the group recording with ALTER TABLE and the expanded dataset, use the [SQL Developer guide](sql-developer/README.md). For the table walkthrough, run DESCRIBE BOOKING, DESCRIBE BOOKING_PASSENGER and DESCRIBE INSURANCE. Use only the two read-only queries in that account.
 
 1. **M4-C10** — Show the CREATE TABLE text and the existing BOOKING columns and constraints. The table already exists.
 2. **U-02** — Show the update in SQL*Plus. To demonstrate it live, use a separate disposable schema with only scripts 01 and 03 loaded, then show the change from MYR 2,388 to MYR 2,588. The coursework copy already has the latter price.
 3. **M3-A02** — Select and run the report. The highest gross receipts are MYR 5,688 for China.
 4. **M2-N05** — Run the nested query. The final mean is MYR 4,004.67. Japan at MYR 6,888 and South Korea at MYR 4,288 are above it.
 
-The original seed average was MYR 3,971.33. Use that figure for the clean-seed cross-test, and the updated figure for the final demo. Keep the staff app and its separate 70-row schema out of the coursework demonstration.
+The original seed average was MYR 3,971.33. Use that figure for the clean-seed cross-test and MYR 4,004.67 for this original SQL*Plus demo. Keep the staff app and its separate 70-row schema out of the coursework demonstration.
